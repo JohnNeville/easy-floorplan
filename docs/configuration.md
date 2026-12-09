@@ -519,7 +519,7 @@ there reads `—`, the same as a device's label.
 
 ## Furniture
 
-`{ id, type, x, y, w, h, height3d?, angle?, hand?, color?, entity?, activeColor?, stateColor?, goToFloor?, tap_action?, hold_action?, double_tap_action?, showIcon?, locked?, visibility? }`
+`{ id, type, x, y, w, h, height3d?, angle?, hand?, color?, entity?, activeColor?, stateColor?, attribute?, goToFloor?, tap_action?, hold_action?, double_tap_action?, showIcon?, locked?, visibility? }`
 
 `type` names a **symbol** — one of the built-in symbols (`table`, `sofa`, `bed`,
 `fridge`, `stairs`, …; the full set is [`furniture/`](../furniture), a file each), or one you
@@ -600,6 +600,8 @@ half on its **left** (as drawn, before `angle`), `secondaryEntity` the half on i
 `activeColor` and shows nothing while the sensor is off, so an empty bed looks as it
 always did. In the 3D view, with `furniture3d` on, a thin slab at mattress height marks
 each lit half.
+
+`attribute` makes `stateColor` read that attribute of `entity` instead of its state — an air handler can go blue or red from a thermostat's `hvac_action` (`cooling`, `heating`).
 
 ```yaml
 - { id: bed, type: bed, 'x': 640, 'y': 400, w: 110, h: 150, angle: 180,

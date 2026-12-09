@@ -2,6 +2,7 @@
   "id": "crib",
   "name": "crib",
   "category": "bedroom",
+  "sides": true,
   "keywords": [
     "cot",
     "baby",

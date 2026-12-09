@@ -1607,6 +1607,12 @@ export interface Furniture {
    * precedence over {@link activeColor} and {@link color}.
    */
   stateColor?: StateColorRule[];
+  /**
+   * Read this attribute of `entity` instead of its state when evaluating
+   * {@link stateColor} — e.g. a thermostat's `hvac_action` (`heating`,
+   * `cooling`, `idle`). {@link activeColor} keeps reading the state.
+   */
+  attribute?: string;
   /** Color while `entity` is active. Used when no {@link stateColor} rule matches. */
   activeColor?: string;
   /**

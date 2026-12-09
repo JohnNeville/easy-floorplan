@@ -105,6 +105,7 @@ import {
   renderFurniture,
   shownPieces,
   furnitureColor,
+  furnitureReading,
   furnitureSides,
   renderFurnitureSides,
   furnitureGlowSources,
@@ -2872,12 +2873,12 @@ export class FloorplanCard extends LitElement {
     const sideState = (e: string): string | undefined => renderHass?.states[e]?.state;
     const drawFurniture = (f: Furniture): SVGTemplateResult => this._furnitureHit(f, svg`${renderFurniture(
       f,
-      (f.secondaryEntity ? undefined : furnitureColor(f, f.entity ? renderHass?.states[f.entity]?.state : undefined)) ?? (lineArt ? LINE_INK : undefined),
+      (f.secondaryEntity ? undefined : furnitureColor(f, furnitureReading(f, renderHass?.states))) ?? (lineArt ? LINE_INK : undefined),
       symbolCatalog(c.symbols)
     )}${f.secondaryEntity ? renderFurnitureSides(f, furnitureSides(f, sideState)) : nothing}`, c, floors, active.id);
     // The block's colour: what the glyph is drawn in, through the same allowlist.
     const furnitureTone = (f: Furniture): string =>
-      (f.secondaryEntity ? undefined : furnitureColor(f, f.entity ? renderHass?.states[f.entity]?.state : undefined)) ??
+      (f.secondaryEntity ? undefined : furnitureColor(f, furnitureReading(f, renderHass?.states))) ??
       cssColor(f.color) ??
       FURNITURE_COLOR;
     // Overlay sizing mode. --fp-plan-w is the canvas width *as displayed*, so a

@@ -507,6 +507,22 @@ export function matchStateRule(
  * Returns a value already through the style-injection allowlist (#64), because
  * it flows straight into `stroke`/`fill` attributes.
  */
+/**
+ * What a piece's colour rules read: the entity's state, or — with `attribute`
+ * set — that attribute of it (a thermostat's `hvac_action`, say, rather than
+ * its mode). A missing attribute reads as undefined, so no rule matches.
+ */
+export function furnitureReading(
+  f: Furniture,
+  states: Record<string, HassEntity | undefined> | undefined,
+): string | undefined {
+  if (!f.entity) return undefined;
+  const e = states?.[f.entity];
+  if (!f.attribute) return e?.state;
+  const v = e?.attributes?.[f.attribute];
+  return v === undefined || v === null ? undefined : String(v);
+}
+
 export function furnitureColor(f: Furniture, state: string | undefined): string | undefined {
   if (!f.entity) return undefined;
   const rule = resolveStateColor(f.stateColor, state);
