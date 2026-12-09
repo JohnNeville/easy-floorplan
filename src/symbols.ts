@@ -85,6 +85,12 @@ export interface SymbolDef {
    */
   extend?: SymbolExtend;
   /**
+   * The piece has two sides that can be sensed on their own — a bed with a
+   * presence sensor each side. Only decides whether the editor offers the
+   * "Second entity" field; a hand-written `secondaryEntity` works on any piece.
+   */
+  sides?: boolean;
+  /**
    * For detailed models, from is the absolute bottom in canvas units; to is ignored.
    * For block rendering, a valid from/to pair gives fractions of wall height, instead of
    * standing on the floor (issue #196): an awning is a sheet under the eaves.
@@ -406,6 +412,7 @@ export function normalizeSymbol(
     parts,
     ...(model3d ? { model3d } : {}),
     ...(extendOf(r.extend) ? { extend: extendOf(r.extend) } : {}),
+    ...(r.sides === true ? { sides: true } : {}),
     ...(elevationOf(r.elevation, !!model3d) ? { elevation: elevationOf(r.elevation, !!model3d) } : {}),
   };
 }

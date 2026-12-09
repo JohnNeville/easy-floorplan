@@ -2,6 +2,7 @@
   "id": "sectional",
   "name": "sectional (L)",
   "category": "living",
+  "sides": true,
   "keywords": ["couch", "sofa", "corner", "chaise"],
   "size": { "w": 230, "h": 180 },
   "parts": [

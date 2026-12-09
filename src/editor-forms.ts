@@ -2341,8 +2341,10 @@ export function furnitureForm(
         selector: areaScopedEntity(areaScope, f.entity),
       },
       // A second sensor lights the other half of the piece — one sensor per
-      // side of a bed. Offered on any piece that already has a first entity.
-      ...(f.entity && !findSymbol(catalog, f.type)?.extend
+      // side of a bed. Offered only where a piece has two sides (a symbol with
+      // `sides`), or where a config already set one, so a TV or a plant never
+      // grows a field that means nothing for it.
+      ...(f.entity && (findSymbol(catalog, f.type)?.sides === true || f.secondaryEntity)
         ? [
             {
               name: "secondaryEntity",

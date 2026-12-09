@@ -2,6 +2,7 @@
   "id": "bunkBed",
   "name": "bunk bed",
   "category": "bedroom",
+  "sides": true,
   "keywords": ["bunk", "bed", "double deck", "ladder", "children", "køjeseng", "koejeseng", "etageseng", "210x100"],
   "size": {"w": 210, "h": 100},
   "parts": [

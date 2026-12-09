@@ -2622,6 +2622,18 @@ describe("every field lands in exactly one panel group", () => {
     ]);
   });
 
+  it("offers a second entity only on pieces with two sides", () => {
+    const names = (type: string, extra: Record<string, unknown> = {}) =>
+      furnitureForm({ id: "f", type, x: 0, y: 0, w: 40, h: 40, entity: "binary_sensor.a", ...extra } as Furniture)
+        .fields.map((x) => x.name);
+    expect(names("bed")).toContain("secondaryEntity");
+    expect(names("sofa")).toContain("secondaryEntity");
+    expect(names("tv")).not.toContain("secondaryEntity");
+    expect(names("plant")).not.toContain("secondaryEntity");
+    // A hand-written config that already uses one keeps its field.
+    expect(names("tv", { secondaryEntity: "binary_sensor.b" })).toContain("secondaryEntity");
+  });
+
   it("covers every furniture, tracker, area and roof field", () => {
     const f = { id: "f", type: "sofa", x: 0, y: 0, w: 40, h: 40 } as Furniture;
     check(furnitureForm(f).fields, FURNITURE_GROUPS, "furniture");

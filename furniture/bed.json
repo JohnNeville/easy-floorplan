@@ -2,6 +2,7 @@
   "id": "bed",
   "name": "bed",
   "category": "bedroom",
+  "sides": true,
   "keywords": ["double", "mattress", "sleep"],
   "size": { "w": 150, "h": 200 },
   "parts": [
