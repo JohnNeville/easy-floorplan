@@ -908,6 +908,18 @@ overlap and show a faint darker patch when walls are translucent.
 Furniture still uses a shared height. Pin-shaped device markers and per-symbol
 heights are also follow-ups.
 
+### Window glass position
+
+In the 3D view a window's glass stands in the middle of the wall's thickness. From an
+isometric angle the jamb on the near side then covers a slanted slice of it, and the window
+looks cut off although the wall is whole. `windowGlass: flush` stands the glass on the face of
+the wall that looks toward the viewer instead, so the whole pane shows.
+
+```yaml
+view: 3d
+windowGlass: flush
+```
+
 ### Wall height
 
 Individual walls can override the card's global `wallHeight` with their own `height` property
