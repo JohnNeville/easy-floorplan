@@ -1523,12 +1523,23 @@ export interface Furniture {
   glowRadius?: number;
   /** Colour of the light. Defaults to the symbol's own — a TV's cool blue, a fireplace's amber. */
   glowColor?: string;
-  /** Opening of the beam in degrees; under 360 lights a cone out of the piece's front, as a spot does. */
+  /**
+   * How wide the glowing edge is, as a percentage of the piece's own width
+   * (default 100). A TV or a fireplace does not shine from a single point: the
+   * light starts along its face, so a wider piece casts a wider glow. Centred
+   * on the piece; the light is spread evenly along it.
+   */
   glowWidth?: number;
+  /**
+   * Opening of the beam in degrees, as a spot's is: under 360 lights a cone out
+   * of the piece's front from each point along its face, 360 (the default) a
+   * pool all round. Defaults to the symbol's own.
+   */
+  glowAngle?: number;
   /**
    * Which way the cone points, in degrees clockwise from the piece's own front
    * (its top as drawn), so the beam follows the piece when it is rotated.
-   * Only read while {@link glowWidth} is under 360.
+   * Only read while {@link glowAngle} is under 360.
    */
   glowDirection?: number;
   /**

@@ -92,11 +92,11 @@ export interface SymbolDef {
   elevation?: { from: number; to?: number };
   /**
    * What lights up when a piece of this symbol casts light (`glow` on the
-   * piece): its colour, reach and an opening for a beam. Also what tells the
+   * piece): its colour, reach, how wide the glowing face is (`width`, % of the piece) and the beam's opening (`angle`, degrees). Also what tells the
    * editor to offer the glow fields on it — a TV or a fireplace, not a
    * wardrobe. Anything set on the piece itself wins.
    */
-  glow?: { color?: string; radius?: number; width?: number };
+  glow?: { color?: string; radius?: number; width?: number; angle?: number };
 }
 
 export interface SymbolExtend {
@@ -419,14 +419,18 @@ export function normalizeSymbol(
 }
 
 /** A symbol's glow defaults, or nothing when it names none that are usable. */
-function glowDefaultsOf(raw: unknown): { color?: string; radius?: number; width?: number } | undefined {
+function glowDefaultsOf(raw: unknown): { color?: string; radius?: number; width?: number; angle?: number } | undefined {
   if (!raw || typeof raw !== "object") return undefined;
   const g = raw as Record<string, unknown>;
   const color = typeof g.color === "string" ? cssColor(g.color) : undefined;
   const radius = typeof g.radius === "number" && Number.isFinite(g.radius) && g.radius > 0 ? g.radius : undefined;
   const width = typeof g.width === "number" && Number.isFinite(g.width) && g.width > 0 ? g.width : undefined;
-  if (!color && !radius && !width) return undefined;
-  return { ...(color ? { color } : {}), ...(radius ? { radius } : {}), ...(width ? { width } : {}) };
+  const angle = typeof g.angle === "number" && Number.isFinite(g.angle) && g.angle > 0 ? g.angle : undefined;
+  if (!color && !radius && !width && !angle) return undefined;
+  return {
+    ...(color ? { color } : {}), ...(radius ? { radius } : {}),
+    ...(width ? { width } : {}), ...(angle ? { angle } : {}),
+  };
 }
 
 /** `extend`, or nothing when it is not a usable one — never half of one. */

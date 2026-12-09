@@ -599,15 +599,16 @@ fireplace) light in their own colour and reach, and anything set on the piece wi
 | Field | Description |
 | --- | --- |
 | `glow` | `true` casts light while `entity` is active. |
+| `glowWidth` | How wide the glowing face is, as a **percentage of the piece's width** (default 100). The light starts along the face, not from one point, so a wider TV casts a wider glow. Centred on the piece. |
+| `glowAngle` | Opening of the beam in degrees. Under 360 each point on the face lights a cone out of the piece's front, like a spot; 360 (default) is a pool all round. Default: the symbol's. |
 | `glowRadius` | Pool radius in canvas units. Default: the symbol's, else 140. |
 | `glowColor` | Colour of the light. Default: the symbol's — a TV's cool blue, a fireplace's amber. |
-| `glowWidth` | Beam opening in degrees. Under 360 lights a cone instead of a pool. |
 | `glowOffset` | How far in front of the piece the light starts, along the beam, in canvas units. Moves it out of the wall that boxes a niche or a wall-hung TV in, since walls stop light. Default 0. |
-| `glowDirection` | Where the cone points, in degrees clockwise from the piece's own front (its top as drawn), so the beam turns with the piece. Only read while `glowWidth` is under 360. |
+| `glowDirection` | Where the cone points, in degrees clockwise from the piece's own front (its top as drawn), so the beam turns with the piece. Only read while `glowAngle` is under 360. |
 
 ```yaml
 - { id: tv, type: tv, 'x': 300, 'y': 120, w: 90, h: 8, angle: 180,
-    entity: media_player.living_room_tv, glow: true, glowWidth: 110 }
+    entity: media_player.living_room_tv, glow: true, glowAngle: 110 }
 ```
 
 ### Drawing your own
