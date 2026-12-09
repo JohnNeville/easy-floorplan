@@ -1387,6 +1387,7 @@ export type FurnitureType =
   | "crib"
   | "nightstand"
   | "toybox"
+  | "officeChair"
   | "trashCan"
   | "microwave"
   | "filingCabinet"
