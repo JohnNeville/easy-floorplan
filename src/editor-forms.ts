@@ -675,6 +675,22 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
         helper: "Fixed colour for the shade or blind, open or shut. Empty uses the state colours",
         selector: { text: {} },
       });
+    // Blackout or light-filtering, for the sun and for lamp light.
+    if (!skylight && (o.shutterEntity || o.shutterStyle))
+      fields.push({
+        name: "shutterTransmit",
+        label: "Light through a closed shade",
+        helper: "0 is a blackout shade; about 0.3 a light-filtering one. Empty: a shutter is simply up (all the light) or down (none)",
+        selector: { number: { min: 0, max: 1, step: 0.05, mode: "slider" } },
+      });
+    // A shade with no motor stands where it was left.
+    if (!skylight && !o.shutterEntity && o.shutterStyle)
+      fields.push({
+        name: "shutterPosition",
+        label: "How far open (%)",
+        helper: "Where a hand-pulled shade is left — 30 is 70% closed",
+        selector: { number: { min: 0, max: 100, step: 5, mode: "slider" } },
+      });
     // Which face of the wall hinged panels hang on. Only asked for hinged
     // shutters: the roll curtain is drawn symmetrically about the wall line,
     // so the answer would change nothing on screen.
@@ -881,6 +897,8 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
       shutterSecondaryEntity: o.shutterSecondaryEntity ?? "",
       shutterStyle: shutterStyleOf(o),
       shutterColor: o.shutterColor ?? "",
+      shutterTransmit: o.shutterTransmit,
+      shutterPosition: o.shutterPosition ?? 30,
       shutterSide: o.shutterFlipV ? "near" : "far",
       shutterInvert: o.shutterInvert ?? false,
       showShutterIcon: o.showShutterIcon ?? shutterMarkDefault(o),
@@ -1007,6 +1025,10 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
           // Two sashes already split the opening between them, so there is no
           // leftover pane for `sashSpan` to describe (issue #218).
           if (v === "double") out.sashSpan = undefined;
+        } else if (k === "shutterTransmit") {
+          out.shutterTransmit = typeof v === "number" && Number.isFinite(v) ? v : undefined;
+        } else if (k === "shutterPosition") {
+          out.shutterPosition = typeof v === "number" && Number.isFinite(v) && v !== 30 ? v : undefined;
         } else if (k === "shutterColor") {
           out.shutterColor = typeof v === "string" && v.trim() ? v.trim() : undefined;
         } else if (k === "shutterStyle") {

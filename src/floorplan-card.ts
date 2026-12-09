@@ -948,6 +948,30 @@ export class FloorplanCard extends LitElement {
    * is drawn from `shutterAmount` / `shutterActive`, not the sash's — and only
    * for a `swing` shutter, since a roll curtain has no second panel to drive.
    */
+  /**
+   * A shade nobody motorised — pulled by hand and left where it is. Drawn
+   * `shutterPosition` open (a percentage, like a cover's), 30 by default, so
+   * a plan shows it standing partway rather than up.
+   */
+  private _staticShutter(o: Opening): NonNullable<OpeningStyle["shutter"]> {
+    const pos = typeof o.shutterPosition === "number" && Number.isFinite(o.shutterPosition) ? o.shutterPosition : 30;
+    return {
+      amount: Math.max(0, Math.min(1, pos / 100)),
+      active: false,
+      style: shutterStyleOf(o),
+      color: o.shutterColor,
+      accent: o.shutterActiveColor ?? o.activeColor ?? SKIN_ACCENT,
+      flip: o.shutterFlipV,
+    };
+  }
+
+  /** How far open an opening's shade is for the light: its entity's reading, or its fixed position. */
+  private _shutterLightOpen(o: Opening, renderHass: RenderHass | undefined): number | undefined {
+    if (o.shutterEntity) return shutterAmount(renderHass?.states[o.shutterEntity], o.shutterInvert);
+    if (o.shutterStyle) return this._staticShutter(o).amount;
+    return undefined;
+  }
+
   private _shutterSecond(o: Opening, renderHass: RenderHass | undefined): { amount: number; active: boolean } | undefined {
     if (!o.shutterSecondaryEntity || shutterStyleOf(o) !== "swing") return undefined;
     const state = renderHass?.states[o.shutterSecondaryEntity];
@@ -1444,7 +1468,9 @@ export class FloorplanCard extends LitElement {
       second: this._openingSecond(o, renderHass),
       // External roller shutter layer (issue #74). No entity bound
       // yet → previewed shut, like a static plan.
-      shutter: o.shutterEntity
+      shutter: !o.shutterEntity && o.shutterStyle
+        ? this._staticShutter(o)
+        : o.shutterEntity
         ? {
           amount: shutterAmount(shutterState, o.shutterInvert),
           active: shutterActive(shutterState, o.shutterInvert),
@@ -2951,7 +2977,7 @@ export class FloorplanCard extends LitElement {
           o,
           this._openingLightAmount(o, renderHass),
           this._openingSecond(o, renderHass)?.amount,
-          o.shutterEntity ? shutterAmount(renderHass?.states[o.shutterEntity], o.shutterInvert) : undefined
+          this._shutterLightOpen(o, renderHass)
         )
       )
       : blockingWallSegments;
@@ -2972,10 +2998,7 @@ export class FloorplanCard extends LitElement {
       // A shutter that is all the way down stops the light, as one does.
       // Undefined where none is bound, so an opening without a shutter is
       // judged on itself alone.
-      shutterOpen: (o) =>
-        o.shutterEntity
-          ? shutterAmount(renderHass?.states[o.shutterEntity], o.shutterInvert)
-          : undefined,
+      shutterOpen: (o) => this._shutterLightOpen(o, renderHass),
       // How far a skylight's patch slides from the roof light before it
       // lands. Handed on raw: it is a fraction of the reach, which already
       // carries the light's height, so scaling it here would apply 1/tan

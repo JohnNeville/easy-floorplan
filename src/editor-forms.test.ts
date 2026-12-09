@@ -2514,6 +2514,8 @@ describe("every field lands in exactly one panel group", () => {
       "shutterEntity",
       "shutterStyle",
       "shutterColor",
+      "shutterTransmit",
+      "shutterPosition",
       "shutterSide",
       "shutterSecondaryEntity",
       "shutterInvert",

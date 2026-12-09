@@ -3736,6 +3736,8 @@ export class FloorplanCardEditor extends LitElement {
       "shutterEntity",
       "shutterStyle",
       "shutterColor",
+      "shutterTransmit",
+      "shutterPosition",
       "shutterSide",
       "shutterSecondaryEntity",
       "shutterInvert",
