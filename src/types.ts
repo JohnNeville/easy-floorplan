@@ -1367,7 +1367,8 @@ export type FurnitureType =
   | "wallTv"
   | "fireplace"
   | "wallFireplace"
-  | "counterSink";
+  | "counterSink"
+  | "recliner";
 
 /**
  * Which end of an L-shaped sectional the chaise sits on, facing the sofa from
