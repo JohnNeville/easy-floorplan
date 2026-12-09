@@ -1,0 +1,77 @@
+{
+  "id": "wideCamera",
+  "name": "wide-angle camera",
+  "category": "outdoor",
+  "keywords": [
+    "cctv",
+    "wide",
+    "fisheye",
+    "panoramic"
+  ],
+  "size": {
+    "w": 120,
+    "h": 160
+  },
+  "parts": [
+    {
+      "polygon": [
+        [
+          50,
+          12
+        ],
+        [
+          0,
+          100
+        ],
+        [
+          100,
+          100
+        ]
+      ],
+      "role": "solid",
+      "fillOpacity": 0.12,
+      "opacity": 0.35
+    },
+    {
+      "rect": [
+        38,
+        0,
+        24,
+        15
+      ],
+      "rx": 5,
+      "role": "body"
+    },
+    {
+      "circle": [
+        50,
+        8,
+        4
+      ],
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 120,
+      "depth": 160,
+      "height": 12
+    },
+    "parts": [
+      {
+        "box": [
+          24,
+          12,
+          12
+        ],
+        "position": [
+          48,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

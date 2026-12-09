@@ -133,13 +133,13 @@ it("keeps the indoor palm inside 40×40 with a 120 cm crown", () => {
   expect(new Set(leaves.map(p => Math.round(p.z0 / 10))).size).toBeGreaterThanOrEqual(3);
 });
 
-it("ships the complete 63-model catalog, with awnings and curtains retaining the fallback", () => {
+it("ships the complete 66-model catalog, with awnings and curtains retaining the fallback", () => {
   expect(Object.keys(BUILTIN_SYMBOLS).filter(id => BUILTIN_SYMBOLS[id].model3d).sort()).toEqual([
     "airHandler", "bathtub", "bed", "bookcase", "bunkBed", "chair", "cornerShelf", "counterSink", "crib",
     "cornerShowerCurved", "desk", "dishwasher", "dresser", "dryer", "filingCabinet", "fireplace", "fishTank", "fridge",
     "hotTub", "indoorPalm", "ladderShelf", "microwave", "nightstand", "piano", "plant", "quarterTub", "recliner", "roundTable",
     "rug", "sectional", "sink", "sofa", "stairs", "stove", "table", "tallDresser", "toilet", "toybox", "trashCan",
-    "tv", "vanity", "wallFireplace", "wallTv", "wardrobe", "washer", "waterHeater", "officeChair", "printer", "wireShelving", "car", "bicycle", "pillar", "grill", "storageBench", "hoseReel", "adirondackChair", "storageChest", "hammock", "wheeledBin", "toolShed", "securityCamera", "acCondenser", "heatPump",
+    "tv", "vanity", "wallFireplace", "wallTv", "wardrobe", "washer", "waterHeater", "officeChair", "printer", "wireShelving", "car", "bicycle", "pillar", "grill", "storageBench", "hoseReel", "adirondackChair", "storageChest", "hammock", "wheeledBin", "toolShed", "securityCamera", "acCondenser", "heatPump", "wideCamera", "ptzCamera", "floodlightCamera",
   ].sort());
   expect(BUILTIN_SYMBOLS.awning.model3d).toBeUndefined();
   expect(BUILTIN_SYMBOLS.curtain.model3d).toBeUndefined();

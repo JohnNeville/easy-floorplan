@@ -1,0 +1,121 @@
+{
+  "id": "floodlightCamera",
+  "name": "floodlight camera",
+  "category": "outdoor",
+  "keywords": [
+    "flood light",
+    "security light",
+    "cctv",
+    "driveway"
+  ],
+  "size": {
+    "w": 60,
+    "h": 50
+  },
+  "parts": [
+    {
+      "polygon": [
+        [
+          50,
+          18
+        ],
+        [
+          6,
+          100
+        ],
+        [
+          94,
+          100
+        ]
+      ],
+      "role": "solid",
+      "fillOpacity": 0.12,
+      "opacity": 0.35
+    },
+    {
+      "rect": [
+        32,
+        0,
+        36,
+        16
+      ],
+      "rx": 4,
+      "role": "body"
+    },
+    {
+      "rect": [
+        4,
+        2,
+        24,
+        12
+      ],
+      "rx": 3,
+      "role": "solid"
+    },
+    {
+      "rect": [
+        72,
+        2,
+        24,
+        12
+      ],
+      "rx": 3,
+      "role": "solid"
+    },
+    {
+      "circle": [
+        50,
+        8,
+        4
+      ],
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 60,
+      "depth": 50,
+      "height": 16
+    },
+    "parts": [
+      {
+        "box": [
+          22,
+          10,
+          14
+        ],
+        "position": [
+          19,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          14,
+          8,
+          10
+        ],
+        "position": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "box": [
+          14,
+          8,
+          10
+        ],
+        "position": [
+          44,
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}
