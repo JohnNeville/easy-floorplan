@@ -579,6 +579,7 @@ describe("itemForm", () => {
     expect(itemEffectsForm(light)?.fields.map((f) => f.name)).toEqual([
       "glow",
       "glowRadius",
+      "glowIntensity",
       "glowColor",
       "strip",
       "glowWidth",

@@ -692,8 +692,14 @@ export function glowSources(items: readonly FloorItem[]): FloorItem[] {
  * size, so nothing changes for a lamp at 100% or for a bulb that reports no
  * brightness at all.
  */
+/** `glowIntensity`, clamped to its range; 1 when unset or unusable. */
+export function glowIntensityOf(item: Pick<FloorItem, "glowIntensity">): number {
+  const v = item.glowIntensity;
+  return typeof v === "number" && Number.isFinite(v) ? Math.max(0.1, Math.min(3, v)) : 1;
+}
+
 export function glowPaint(
-  item: Pick<FloorItem, "glowColor" | "glowRadius"> & {
+  item: Pick<FloorItem, "glowColor" | "glowRadius" | "glowIntensity"> & {
     /** 0..1 share of the pool's strength; furniture spreads one light over several. */
     glowStrength?: number;
   },
@@ -708,10 +714,10 @@ export function glowPaint(
     typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, Math.min(255, raw)) : undefined;
   const strength = typeof item.glowStrength === "number" && Number.isFinite(item.glowStrength)
     ? Math.max(0, Math.min(1, item.glowStrength)) : 1;
-  const opacity = strength *
+  const opacity = Math.min(1, strength * glowIntensityOf(item) *
     (bright === undefined
       ? GLOW_MAX_OPACITY
-      : GLOW_MIN_OPACITY + (GLOW_MAX_OPACITY - GLOW_MIN_OPACITY) * (bright / 255));
+      : GLOW_MIN_OPACITY + (GLOW_MAX_OPACITY - GLOW_MIN_OPACITY) * (bright / 255)));
   // Same shape as the opacity band above, and a floor for the same reason: a
   // lamp dimmed to 10% should read as dim, not as switched off.
   const radius =
