@@ -37,4 +37,9 @@ describe("glowSources (one control, several places it lights)", () => {
   it("ignores points without usable coordinates", () => {
     expect(glowSources([lamp({ glowPoints: [{ x: NaN, y: 1 }, { x: 5, y: 6 }] as never })]).length).toBe(1);
   });
+
+  it("keeps strip fields on a point so the card can draw its line", () => {
+    const [strip] = glowSources([lamp({ glowPoints: [{ x: 1, y: 2, stripLength: 40, stripAngle: 90, stripSide: "left" }] })]);
+    expect(strip).toMatchObject({ glow: true, stripLength: 40, stripAngle: 90 });
+  });
 });
