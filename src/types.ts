@@ -126,6 +126,11 @@ export interface Wall {
    * waist height. Lamp light and sunlight carry on over it — a railing across
    * a balcony used to shade the balcony door behind it all day — and it seals
    * off no dead space, since what it encloses is open to the air.
+   *
+   * A `parapet` is the solid low wall around a patio or roof terrace: it keeps
+   * a wall's full weight on the plan, since it is masonry rather than a rail,
+   * but stands only {@link PARAPET_HEIGHT_FRACTION} as high in 3D and lets
+   * light carry on over it, exactly as a railing does.
    */
   kind?: WallKind;
   /**
@@ -154,7 +159,7 @@ export interface Wall {
 }
 
 /** See {@link Wall.kind}. */
-export type WallKind = "wall" | "railing";
+export type WallKind = "wall" | "railing" | "parapet";
 
 /**
  * What kind of hole in the building this is.

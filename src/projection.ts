@@ -50,6 +50,8 @@ export const MAX_WALL_HEIGHT = 400;
 export const FURNITURE_HEIGHT_FRACTION = 0.4;
 /** Railings are low barriers, rather than another full-height room wall. */
 export const RAILING_HEIGHT_FRACTION = 0.5;
+/** A parapet stands at this share of the wall height: waist-high, a bit under a railing. */
+export const PARAPET_HEIGHT_FRACTION = 0.4;
 /** A window's sill, and the top of its glass, as fractions of the wall height. */
 export const SILL_FRACTION = 0.35;
 export const GLASS_FRACTION = 0.85;
@@ -105,7 +107,7 @@ export function normalizeWallHeight(v: unknown, fallback = DEFAULT_WALL_HEIGHT):
 export function wallStandingHeight(w: { height?: number; kind?: WallKind }, baseWallHeight: number): number {
   const normBase = normalizeWallHeight(baseWallHeight);
   const base = normalizeWallHeight(w.height, normBase);
-  return base * (w.kind === "railing" ? RAILING_HEIGHT_FRACTION : 1);
+  return base * (w.kind === "railing" ? RAILING_HEIGHT_FRACTION : w.kind === "parapet" ? PARAPET_HEIGHT_FRACTION : 1);
 }
 
 /**
@@ -484,7 +486,7 @@ export function wallSolids(
     };
     const spans = openingSpans(w, openings, d, len, outdoor);
     let cursor = 0;
-    const hasHeader = w.kind !== "railing" && height > DEFAULT_WALL_HEIGHT;
+    const hasHeader = w.kind !== "railing" && w.kind !== "parapet" && height > DEFAULT_WALL_HEIGHT;
     const minStub = outdoor ? 2 : 0;
     for (const s of spans) {
       // Solid wall up to this opening. The cap only at the wall's real end.

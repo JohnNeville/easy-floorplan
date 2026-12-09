@@ -2804,8 +2804,10 @@ export function wallForm(w: Wall): FormSpec {
         helper:
           (w.kind ?? "wall") === "railing"
             ? "Drawn thin; lamp light and sunlight carry on over it, and it seals off no dead space"
-            : "A railing is the low edge of a balcony, terrace or gallery",
-        selector: dropdown(opt("wall", "Wall"), opt("railing", "Railing")),
+            : (w.kind ?? "wall") === "parapet"
+              ? "A solid low wall: full weight on the plan, low in 3D, and light carries on over it"
+              : "A railing is the low edge of a balcony; a parapet is the solid low wall round a patio or roof",
+        selector: dropdown(opt("wall", "Wall"), opt("railing", "Railing"), opt("parapet", "Parapet")),
       },
     ],
     data: {
@@ -2822,7 +2824,7 @@ export function wallForm(w: Wall): FormSpec {
       const out = { ...p };
       if ("thickness" in p && p.thickness === WALL_THICKNESS) out.thickness = undefined;
       if ("height" in p && (p.height === undefined || p.height === null || typeof p.height !== "number")) out.height = undefined;
-      if ("kind" in p) out.kind = p.kind === "railing" ? "railing" : undefined;
+      if ("kind" in p) out.kind = p.kind === "railing" || p.kind === "parapet" ? p.kind : undefined;
       return out;
     },
   };
