@@ -115,6 +115,7 @@ import {
   renderDeadSpaceHatch,
   areaColor,
   glowPaint,
+  glowSources,
   lightBadgePaint,
   renderGlow,
   renderStripLine,
@@ -2904,7 +2905,8 @@ export class FloorplanCard extends LitElement {
     // Only when something actually casts light. A plan with no lit pools and
     // no sun dimming never reads these walls, and this is on the path of every
     // state change the card takes.
-    const castsLight = c.sunDimming || active.items.some((it) => it.glow);
+    const glowItems = glowSources(active.items);
+    const castsLight = c.sunDimming || glowItems.length > 0;
     const lightWalls = castsLight
       ? wallsLightPassesThrough(blockingWallSegments, effectiveOpenings, (o) =>
         // Both leaves, and the travel each style actually has (issue #145):
@@ -2994,7 +2996,7 @@ export class FloorplanCard extends LitElement {
     const sunDimMaskId = `${this._glowIdBase}-sundim`;
     const sunDimMask = c.sunDimming
       ? renderSunDimMask(
-        active.items,
+        glowItems,
         renderHass?.states,
         c.width,
         c.height,
@@ -3220,8 +3222,7 @@ export class FloorplanCard extends LitElement {
               )}
             <g class="fp-glows"
                mask=${furniture.length ? `url(#${this._glowIdBase}-mask)` : nothing}>
-              ${active.items.map((it, i) => {
-                if (!it.glow) return nothing;
+              ${glowItems.map((it, i) => {
                 const paint = glowPaint(it, renderHass?.states[it.entity]);
                 // Walls block the pool (issue #108) — light stops at the room.
                 return paint

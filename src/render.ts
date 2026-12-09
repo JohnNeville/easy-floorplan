@@ -582,6 +582,29 @@ export interface GlowPaint {
 }
 
 /**
+ * The light sources a device casts: itself, or — when it lists `glowPoints` —
+ * one source per point, each inheriting the device's glow settings. The badge
+ * stays on the device; only the light moves. A device that does not cast
+ * contributes nothing.
+ */
+export function glowSources(items: readonly FloorItem[]): FloorItem[] {
+  const out: FloorItem[] = [];
+  for (const it of items) {
+    if (!it.glow) continue;
+    const pts = Array.isArray(it.glowPoints) ? it.glowPoints : [];
+    if (!pts.length) { out.push(it); continue; }
+    // The inherited strip fields would otherwise turn every point into a copy of
+    // the device's own strip.
+    const { glowPoints: _drop, stripLength: _l, stripAngle: _a, stripSide: _s, ...base } = it as FloorItem & Record<string, unknown>;
+    pts.forEach((p, i) => {
+      if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+      out.push({ ...(base as FloorItem), ...p, id: `${it.id}#g${i}` } as FloorItem);
+    });
+  }
+  return out;
+}
+
+/**
  * What a light contributes as a cast pool (issue #6), or undefined for "casts
  * nothing".
  *

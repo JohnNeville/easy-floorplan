@@ -935,6 +935,23 @@ label gets no Label group, and an opening with no shutter gets no Shutter group.
 Walls and text keep a plain list: a wall is thickness and length, a text is its words, size
 and angle. A heading over one or two fields is chrome rather than structure.
 
+### One control, several lights
+
+A stairwell lit by three fixtures on one switch, a run of cabinets lit by one toe-kick
+controller: the device is one badge and one control, but the light falls in several places.
+List them as `glowPoints`. Each point is a light source of its own that inherits the device's
+colour, radius and beam, and follows its entity and brightness. A point may override
+`glowRadius`, `glowColor`, `glowWidth` and `glowDirection`, or be an LED strip by giving
+`stripLength`, `stripAngle` and `stripSide`. With points set, the badge's own position casts
+nothing; list it as a point too if it should.
+
+```yaml
+- { id: stairs, entity: light.back_stairs, 'x': 95, 'y': 580, glow: true, glowRadius: 70,
+    glowPoints: [ { 'x': 60, 'y': 540 }, { 'x': 130, 'y': 540 }, { 'x': 95, 'y': 620 } ] }
+- { id: toe-kick, entity: light.toe_kick, 'x': 298, 'y': 593, glow: true, glowRadius: 40,
+    glowPoints: [ { 'x': 208, 'y': 536, stripLength: 199, stripAngle: 90, stripSide: left } ] }
+```
+
 ### Per-piece mounting height
 
 A furniture entry can set `elevation: { from: 100 }` to place its detailed model
