@@ -33,11 +33,20 @@ export function openingSolids(
   const color2 = style.second ? tone(amount2, style.second.active) : color;
   const glazed = openingIsGlazed(o);
   const rad = o.angle * Math.PI / 180;
-  const at = (x: number, y: number): Pt => {
+  const place = (x: number, y: number): Pt => {
     x *= o.flipH ? -1 : 1;
     y *= o.flipV ? -1 : 1;
     return map(o.x + x * Math.cos(rad) - y * Math.sin(rad), o.y + x * Math.sin(rad) + y * Math.cos(rad));
   };
+  // A window's glass stands on the face of the wall that looks toward the
+  // viewer, not in the middle of its thickness. Recessed, the near jamb stands
+  // in front of the glass and hides a diagonal slice of it from an isometric
+  // view, so the window looks cut off though nothing is. The near side is the
+  // one whose normal points down the screen.
+  const faceShift = o.type === "window" && style.flush === true
+    ? (map(o.x - Math.sin(rad), o.y + Math.cos(rad)).y - map(o.x, o.y).y >= 0 ? 1 : -1) * Math.max(0, WALL_THICKNESS / 2 - 1)
+    : 0;
+  const at = (x: number, y: number): Pt => place(x, y + faceShift * (o.flipV ? -1 : 1));
   const pane = (
     x1: number, y1: number, x2: number, y2: number,
     paint = color, bottom = z0, top = z1, glass = glazed, subdivide = true,

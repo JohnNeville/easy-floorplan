@@ -2331,6 +2331,13 @@ export interface FloorplanCardConfig extends LovelaceCardConfig {
   wallHeight?: number;
   /** Opt in to detailed models in the isometric view. */
   furniture3d?: boolean;
+  /**
+   * Where a window's glass stands in the thickness of its wall in the 3D view.
+   * `flush` puts it on the face that looks toward the viewer, so the jamb in
+   * front of a recessed pane cannot hide a diagonal slice of it and make the
+   * window look cut off. Unset keeps the glass in the middle of the wall.
+   */
+  windowGlass?: "flush";
   /** Use a furniture section plane independent of wall height. */
   furnitureSeparateSection?: boolean;
   /** Furniture section height in canvas units; defaults to 180 when enabled. */

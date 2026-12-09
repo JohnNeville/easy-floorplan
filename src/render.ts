@@ -4618,6 +4618,8 @@ export function openingMarkNormal(
 
 /** Style options for {@link renderOpening}. */
 export interface OpeningStyle {
+  /** 3D: stand a window's glass on the wall face toward the viewer (`windowGlass: flush`). */
+  flush?: boolean;
   /** Independently resolved bottom-to-top multipane states. */
   panes?: { amount: number; active?: boolean; positionAware?: boolean }[];
   positionAware?: boolean;

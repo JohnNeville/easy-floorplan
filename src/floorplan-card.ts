@@ -1406,6 +1406,7 @@ export class FloorplanCard extends LitElement {
     const amount = this._openingAmount(o, renderHass);
     const shutterState = o.shutterEntity ? renderHass?.states[o.shutterEntity] : undefined;
     return {
+      flush: this._config?.windowGlass === "flush",
       panes: windowPanes(o).map((p) => {
         const leaf = paneOpening(o, p);
         // Vertical sliders use the same 0..100 cover position as hinged panes.
