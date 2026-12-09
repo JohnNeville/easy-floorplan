@@ -299,6 +299,8 @@ export interface IsoOpeningInput {
   angle: number;
   type: OpeningType;
   sill?: number;
+  /** The glass height the wall cut-out follows; see {@link openingTop}. */
+  openingHeight?: number;
 }
 
 /** Explicit window height uses the same units as wallHeight. */
