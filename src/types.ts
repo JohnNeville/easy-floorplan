@@ -767,6 +767,19 @@ export interface ItemReading {
 export type LabelPosition = "below" | "left" | "right" | "above" | "auto";
 
 /** An entity icon placed on the plan. */
+/** One place a device's light falls; see {@link FloorItem.glowPoints}. */
+export interface GlowPoint {
+  x: number;
+  y: number;
+  glowRadius?: number;
+  glowColor?: string;
+  glowWidth?: number;
+  glowDirection?: number;
+  stripLength?: number;
+  stripAngle?: number;
+  stripSide?: StripSide;
+}
+
 export interface FloorItem {
   id: string;
   /** Badge height above the floor in canvas units; only affects isometric view. */
@@ -1138,6 +1151,19 @@ export interface FloorItem {
    * Only read while {@link glowWidth} is under 360.
    */
   glowDirection?: number;
+  /**
+   * Where this one control's light actually falls, when that is not where its
+   * badge sits — a stairwell lit by three fixtures on one switch, a run of
+   * cabinets lit by one toe-kick controller. Each entry is a light source of
+   * its own, inheriting this device's colour, radius and beam, and each may
+   * override any of them (`glowRadius`, `glowColor`, `glowWidth`,
+   * `glowDirection`) or be a strip (`stripLength`, `stripAngle`, `stripSide`).
+   * They all follow this device's entity and brightness.
+   *
+   * Set, the badge position casts nothing itself — list it as a point if it
+   * should. One control, one badge, however many places it lights.
+   */
+  glowPoints?: GlowPoint[];
   /** Lovelace actions. Defaults: tap = toggle (controllable domains) or more-info; hold/double = none. */
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
@@ -1340,7 +1366,8 @@ export type FurnitureType =
   | "filingCabinet"
   | "wallTv"
   | "fireplace"
-  | "wallFireplace";
+  | "wallFireplace"
+  | "counterSink";
 
 /**
  * Which end of an L-shaped sectional the chaise sits on, facing the sofa from
