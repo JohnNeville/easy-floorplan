@@ -108,9 +108,11 @@ arrays stay unchanged. Visibility polygons are reused while clear spans stay unc
 brightness, sun elevation and cloud updates do not rerun the wall-face walk or visibility
 sweep. Editing geometry or moving an opening leaf invalidates the corresponding cache.
 
+Set `daylightLuxEntity` to an outdoor illuminance sensor (a weather station's solar lux) and the wash follows the real brightness outside — a logarithmic ramp, dark at 0 lx and full at about 30 000 lx — instead of the cloud-cover guess. It only calibrates this ambient layer; direct sunlight still follows the sun.
+
 Still outside this layer:
 
-- calibration from local irradiance or lux sensors,
+- calibration of direct sunlight from irradiance sensors,
 - orientation-dependent sky exposure,
 - diffuse skylight sources and indirect light bouncing between rooms,
 - curtains/blinds beyond the existing shutter transmission,

@@ -603,6 +603,8 @@ each lit half.
 
 `attribute` makes `stateColor` read that attribute of `entity` instead of its state — an air handler can go blue or red from a thermostat's `hvac_action` (`cooling`, `heating`).
 
+`glowAbove: 50` lights a piece's `glow` while a numeric `entity` reads above 50 (a monitor's power plug above standby), instead of on/off.
+
 `sideAxis: h` splits the piece along its length instead of its width (a crib sensed head and foot); `entity` then drives the half at the front (+y as drawn).
 
 ```yaml

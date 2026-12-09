@@ -6,6 +6,7 @@ import {
   cloudCover,
   cloudCoverEntityOf,
   cloudFactor,
+  daylightLuxFactor,
   glowClearSpan,
   openingClearFraction,
   shutterAmount,
@@ -121,9 +122,12 @@ export function renderAmbientDaylightLayer(
   const elevation = hass?.states["sun.sun"]?.attributes?.elevation;
   // Clouds thin the sky light far less than the sun's (issue #201) — see
   // CLOUD_DIFFUSE_MIN — and not at all when there is no reading.
+  const lux = daylightLuxFactor(config.daylightLuxEntity, hass);
   const strength =
     DEFAULT_AMBIENT_DAYLIGHT_STRENGTH *
-    cloudFactor(cloudCover(cloudCoverEntityOf(config), hass), CLOUD_DIFFUSE_MIN);
+    (lux !== undefined
+      ? lux
+      : cloudFactor(cloudCover(cloudCoverEntityOf(config), hass), CLOUD_DIFFUSE_MIN));
   const walls = ambientFloorWalls(floor, config);
   const blockers = ambientWallBlockers(walls, floor.openings, o => o.sunlight === false ? [0, 0] : glowClearSpan(
     o, openingState.amount(o), openingState.secondAmount(o),

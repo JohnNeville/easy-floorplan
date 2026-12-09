@@ -198,6 +198,9 @@ export function collectWatchedEntities(c: FloorplanCardConfig): Set<string> {
   // The clouds over that sun (issue #201), for the layers that read them.
   const cloud = cloudCoverEntityOf(c);
   if (cloud) ids.add(cloud);
+  if (c.ambientDaylight && typeof c.daylightLuxEntity === "string" && c.daylightLuxEntity.trim()) {
+    ids.add(c.daylightLuxEntity.trim());
+  }
   for (const f of getFloors(c)) {
     for (const o of f.openings) {
       if (o.entity) ids.add(o.entity);
@@ -560,7 +563,9 @@ export function furnitureGlowSources(
   if (!f.glow || !f.entity) return undefined;
   const def = findSymbol(catalog, f.type)?.glow;
   const key = `fp-furniture-glow:${f.id}`;
-  const lit = entityIsActive(f.entity, state?.state);
+  const lit = typeof f.glowAbove === "number" && Number.isFinite(f.glowAbove)
+    ? Number(state?.state) > f.glowAbove
+    : entityIsActive(f.entity, state?.state);
   const angle = f.glowAngle ?? def?.angle;
   const widthPct = Math.max(0, Math.min(400, cssNumber(f.glowWidth ?? def?.width, 100)));
   // The beam's bearing on the plan: the piece's own front plus any turn.
@@ -5899,6 +5904,23 @@ export const CLOUD_DIFFUSE_MIN = 0.7;
  * that function exists: `Number(null)` is 0, and 0 here is a confidently clear
  * sky.
  */
+/**
+ * How bright it is outside, 0..1, from an illuminance sensor in lux: a
+ * logarithmic ramp (the eye's), dark at 0 lx and full at about 30 000 lx — or
+ * `undefined` when there is no usable reading, so callers fall back to clouds.
+ */
+export function daylightLuxFactor(
+  entityId: string | undefined,
+  hass: Pick<RenderHass, "states"> | undefined,
+): number | undefined {
+  if (typeof entityId !== "string" || !entityId.trim()) return undefined;
+  const st = hass?.states[entityId.trim()];
+  if (!st || st.state === "unavailable" || st.state === "unknown") return undefined;
+  const lux = Number(st.state);
+  if (!Number.isFinite(lux) || lux < 0) return undefined;
+  return Math.max(0, Math.min(1, Math.log10(lux + 1) / Math.log10(30001)));
+}
+
 export function cloudCover(
   entityId: string | undefined,
   hass: Pick<RenderHass, "states"> | undefined,

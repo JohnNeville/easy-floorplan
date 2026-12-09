@@ -1649,6 +1649,12 @@ export interface Furniture {
    */
   glowAngle?: number;
   /**
+   * Light the glow by a number rather than on/off: lit while `entity` reads
+   * above this. For a monitor whose power plug is a sensor — it shines while
+   * the plug draws more than standby.
+   */
+  glowAbove?: number;
+  /**
    * Which way the cone points, in degrees clockwise from the piece's own front
    * (its top as drawn), so the beam follows the piece when it is rotated.
    * Only read while {@link glowAngle} is under 360.
@@ -2769,6 +2775,14 @@ export interface FloorplanCardConfig extends LovelaceCardConfig {
    * ignores the sun's height.
    */
   cloudCoverEntity?: string;
+  /**
+   * An outdoor illuminance sensor in lux — a weather station's solar lux. With
+   * `ambientDaylight`, the sky-light wash follows how bright it really is
+   * outside (a logarithmic ramp from dark to full daylight at about 30 000 lx)
+   * instead of the cloud-cover guess, so an overcast afternoon is dimmer and a
+   * storm at noon is darker. Unavailable or missing, the cloud rule applies.
+   */
+  daylightLuxEntity?: string;
   /**
    * Let the moon in too, once the sun is down (issue #201). A cool light
    * through the same openings by the same rules as {@link sunlight}, from

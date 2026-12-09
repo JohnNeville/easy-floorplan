@@ -47,3 +47,21 @@ describe("watched entities", () => {
     expect(ids.has("binary_sensor.b")).toBe(true);
   });
 });
+
+import { daylightLuxFactor, furnitureGlowSources } from "./render";
+describe("lux and glowAbove", () => {
+  const h = (v: string) => ({ states: { "sensor.l": { entity_id: "sensor.l", state: v, attributes: {} } } }) as never;
+  it("ramps logarithmically", () => {
+    expect(daylightLuxFactor("sensor.l", h("0"))).toBe(0);
+    expect(daylightLuxFactor("sensor.l", h("30000"))).toBeCloseTo(1, 3);
+    expect(daylightLuxFactor("sensor.l", h("1000"))!).toBeGreaterThan(0.5);
+    expect(daylightLuxFactor("sensor.l", h("unavailable"))).toBeUndefined();
+    expect(daylightLuxFactor(undefined, h("5"))).toBeUndefined();
+  });
+  it("lights a monitor above a threshold", () => {
+    const m = { id: "m", type: "tv", x: 0, y: 0, w: 30, h: 5, entity: "sensor.p", glow: true, glowAbove: 50 } as never;
+    const st = (v: string) => ({ entity_id: "sensor.p", state: v, attributes: {} }) as never;
+    expect(furnitureGlowSources(m, st("101"))!.state.state).toBe("on");
+    expect(furnitureGlowSources(m, st("12"))!.state.state).toBe("off");
+  });
+});
