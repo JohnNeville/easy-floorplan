@@ -162,6 +162,7 @@
   },
   "glow": {
     "color": "#ff8a3d",
-    "radius": 170
+    "radius": 170,
+    "angle": 150
   }
 }

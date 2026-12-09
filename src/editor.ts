@@ -3752,7 +3752,7 @@ export class FloorplanCardEditor extends LitElement {
   private static readonly FURNITURE_GROUPS = [
     ["Shape", ["type", "hand", "w", "h", "height3d", "elevationFrom", "angle"]],
     ["What it reads", ["entity", "secondaryEntity", "invert"]],
-    ["Light", ["glow", "glowRadius", "glowColor", "glowOffset", "glowWidth", "glowDirection"]],
+    ["Light", ["glow", "glowRadius", "glowColor", "glowWidth", "glowAngle", "glowOffset", "glowDirection"]],
     // What clicking it does — a staircase that changes floor (issue #121).
     ["Behavior", ["goToFloor", "tap_action", "hold_action", "double_tap_action", "showIcon"]],
   ] as const;

@@ -2376,12 +2376,24 @@ export function furnitureForm(
                     selector: { number: { min: MIN_SPOT_WIDTH, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } },
                   },
                   {
+                    name: "glowWidth",
+                    label: "Light width",
+                    helper: "How wide the glowing face is, as a % of the piece — the light spreads along it, not from one point",
+                    selector: { number: { min: 10, max: 150, step: 5, mode: "slider", unit_of_measurement: "%" } },
+                  },
+                  {
+                    name: "glowAngle",
+                    label: "Beam angle",
+                    helper: "Under 360° lights a cone out of the piece's front, like a spot",
+                    selector: { number: { min: MIN_SPOT_WIDTH, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } },
+                  },
+                  {
                     name: "glowOffset",
                     label: "Start in front by",
                     helper: "Moves the light out of the wall that boxes the piece in — a niche, a TV on a wall",
                     selector: { number: { min: 0, max: 200, step: 1, mode: "box" } },
                   },
-                  ...((f.glowWidth ?? 360) < 360
+                  ...((f.glowAngle ?? findSymbol(catalog, f.type)?.glow?.angle ?? 360) < 360
                     ? [{
                         name: "glowDirection",
                         label: "Beam direction",

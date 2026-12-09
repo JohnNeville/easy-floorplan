@@ -107,7 +107,7 @@ import {
   furnitureColor,
   furnitureSides,
   renderFurnitureSides,
-  furnitureGlowSource,
+  furnitureGlowSources,
   furnitureAccessibleName,
   furnitureActionForGesture,
   furnitureFloorTarget,
@@ -2926,10 +2926,10 @@ export class FloorplanCard extends LitElement {
     // light sources, so it gets their pool, wall blocking and night clearing.
     const glowCatalog = symbolCatalog(c.symbols);
     const furnitureGlows = active.furniture.flatMap((f) => {
-      const src = furnitureGlowSource(f, f.entity ? renderHass?.states[f.entity] : undefined, glowCatalog);
+      const src = furnitureGlowSources(f, f.entity ? renderHass?.states[f.entity] : undefined, glowCatalog);
       return src ? [src] : [];
     });
-    const glowItems: FloorItem[] = furnitureGlows.length ? [...active.items, ...furnitureGlows.map((g) => g.item)] : active.items;
+    const glowItems: FloorItem[] = furnitureGlows.length ? [...active.items, ...furnitureGlows.flatMap((g) => g.items)] : active.items;
     const glowStates = furnitureGlows.length
       ? { ...renderHass?.states, ...Object.fromEntries(furnitureGlows.map((g) => [g.key, g.state])) }
       : renderHass?.states;

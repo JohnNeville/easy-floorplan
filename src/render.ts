@@ -516,42 +516,68 @@ export function furnitureColor(f: Furniture, state: string | undefined): string 
 }
 
 /**
- * A piece of furniture that casts light (`glow`), as the device the glow
+ * A piece of furniture that casts light (`glow`), as the devices the glow
  * machinery already understands. The pool, the walls that stop it and the
  * night-dimming it clears are all a device's, so a lit TV is drawn exactly as a
  * lamp at the same spot is and cannot drift from it.
  *
- * The piece's entity need not be a light, so the item points at a stand-in
+ * A TV or a fireplace shines from its whole face, not from one point, so the
+ * light is several of them spread along the piece's width: `glowWidth`, a
+ * percentage of it (default 100), centred on the piece. Each casts the same
+ * pool, or the same cone when `glowAngle` is under 360, and each carries its
+ * share of the strength so a wide face is not brighter than a narrow one. They
+ * screen-blend into one soft band.
+ *
+ * The piece's entity need not be a light, so the items point at a stand-in
  * state keyed by `key`: `on` while the real entity reads as active (`playing`,
  * `open`, `on`…), `off` otherwise. The caller adds that state to the map it
  * hands the glow code. Nothing is returned without `glow` and an entity.
  */
-export function furnitureGlowSource(
+export function furnitureGlowSources(
   f: Furniture,
   state: HassEntity | undefined,
   catalog: SymbolCatalog = BUILTIN_SYMBOLS,
-): { item: FloorItem; key: string; state: HassEntity } | undefined {
+): { items: FloorItem[]; key: string; state: HassEntity } | undefined {
   if (!f.glow || !f.entity) return undefined;
   const def = findSymbol(catalog, f.type)?.glow;
   const key = `fp-furniture-glow:${f.id}`;
   const lit = entityIsActive(f.entity, state?.state);
-  const width = f.glowWidth ?? def?.width;
+  const angle = f.glowAngle ?? def?.angle;
+  const widthPct = Math.max(0, Math.min(400, cssNumber(f.glowWidth ?? def?.width, 100)));
   // The beam's bearing on the plan: the piece's own front plus any turn.
   const bearing = (f.angle ?? 0) + (f.glowDirection ?? 0);
   const out = typeof f.glowOffset === "number" && Number.isFinite(f.glowOffset) ? f.glowOffset : 0;
   const rad = (bearing * Math.PI) / 180;
-  const item = {
-    id: key,
-    entity: key,
-    x: f.x + Math.sin(rad) * out,
-    y: f.y - Math.cos(rad) * out,
-    glow: true,
-    glowRadius: f.glowRadius ?? def?.radius,
-    glowColor: f.glowColor ?? def?.color,
-    ...(width !== undefined ? { glowWidth: width, glowDirection: bearing } : {}),
-  } as FloorItem;
-  return { item, key, state: { entity_id: key, state: lit ? "on" : "off", attributes: {} } as unknown as HassEntity };
+  const along = ((f.angle ?? 0) * Math.PI) / 180;
+  const span = (Math.max(1, f.w) * widthPct) / 100;
+  // A point every GLOW_SPACING units along the face, at least two across any
+  // real width and never more than GLOW_MAX_POINTS.
+  const n = span < 1 ? 1 : Math.max(2, Math.min(GLOW_MAX_POINTS, Math.ceil(span / GLOW_SPACING) + 1));
+  const strength = Math.min(1, GLOW_BLEND / n);
+  const items = Array.from({ length: n }, (_, i) => {
+    const t = n === 1 ? 0 : i / (n - 1) - 0.5;
+    const s = t * span;
+    return {
+      id: `${key}#${i}`,
+      entity: key,
+      x: f.x + Math.cos(along) * s + Math.sin(rad) * out,
+      y: f.y + Math.sin(along) * s - Math.cos(rad) * out,
+      glow: true,
+      glowRadius: f.glowRadius ?? def?.radius,
+      glowColor: f.glowColor ?? def?.color,
+      glowStrength: strength,
+      ...(angle !== undefined ? { glowWidth: angle, glowDirection: bearing } : {}),
+    } as unknown as FloorItem;
+  });
+  return { items, key, state: { entity_id: key, state: lit ? "on" : "off", attributes: {} } as unknown as HassEntity };
 }
+
+/** Distance between the lights spread along a glowing face, in canvas units. */
+const GLOW_SPACING = 20;
+/** Most lights one face is split into. */
+const GLOW_MAX_POINTS = 9;
+/** Combined strength of a face's lights where they overlap, as a multiple of one light. */
+const GLOW_BLEND = 1.8;
 
 /**
  * Resolve the live fill color for an {@link Area} bound to an entity (issue #6),
@@ -644,7 +670,10 @@ export interface GlowPaint {
  * brightness at all.
  */
 export function glowPaint(
-  item: Pick<FloorItem, "glowColor" | "glowRadius">,
+  item: Pick<FloorItem, "glowColor" | "glowRadius"> & {
+    /** 0..1 share of the pool's strength; furniture spreads one light over several. */
+    glowStrength?: number;
+  },
   light: HassEntity | undefined,
 ): GlowPaint | undefined {
   if (!light || light.state !== "on") return undefined;
@@ -654,10 +683,12 @@ export function glowPaint(
   const raw = attrs.brightness;
   const bright =
     typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, Math.min(255, raw)) : undefined;
-  const opacity =
-    bright === undefined
+  const strength = typeof item.glowStrength === "number" && Number.isFinite(item.glowStrength)
+    ? Math.max(0, Math.min(1, item.glowStrength)) : 1;
+  const opacity = strength *
+    (bright === undefined
       ? GLOW_MAX_OPACITY
-      : GLOW_MIN_OPACITY + (GLOW_MAX_OPACITY - GLOW_MIN_OPACITY) * (bright / 255);
+      : GLOW_MIN_OPACITY + (GLOW_MAX_OPACITY - GLOW_MIN_OPACITY) * (bright / 255));
   // Same shape as the opacity band above, and a floor for the same reason: a
   // lamp dimmed to 10% should read as dim, not as switched off.
   const radius =
