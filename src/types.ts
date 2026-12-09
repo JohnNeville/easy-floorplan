@@ -1631,6 +1631,8 @@ export interface Furniture {
    * `cooling`, `idle`). {@link activeColor} keeps reading the state.
    */
   attribute?: string;
+  /** Icon for the piece's round action badge (an `mdi:` name), instead of the gesture hint — a fish for the tank's pop-up. */
+  icon?: string;
   /** Color while `entity` is active. Used when no {@link stateColor} rule matches. */
   activeColor?: string;
   /**

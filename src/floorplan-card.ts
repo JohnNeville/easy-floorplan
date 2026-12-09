@@ -2064,7 +2064,7 @@ export class FloorplanCard extends LitElement {
       : furnitureAccessibleName(f, this.hass, symbolCatalog(c.symbols));
     const gestures = [tappable && "Tap", hasHold && "Hold", hasDoubleClick && "Double-tap"]
       .filter(Boolean).join(", ");
-    const icon = goesToFloor
+    const icon = f.icon ? f.icon : goesToFloor
       ? (floors.findIndex((floor) => floor.id === to) > floors.findIndex((floor) => floor.id === activeId)
         ? "mdi:stairs-up" : "mdi:stairs-down")
       : hasTap ? "mdi:gesture-tap" : hasHold ? "mdi:gesture-tap-hold" : "mdi:gesture-double-tap";
