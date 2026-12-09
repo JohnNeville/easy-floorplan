@@ -2,6 +2,7 @@
   "id": "sofa",
   "name": "sofa",
   "category": "living",
+  "sides": true,
   "keywords": ["couch", "settee", "seat"],
   "size": { "w": 170, "h": 72 },
   "parts": [

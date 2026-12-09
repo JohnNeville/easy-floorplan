@@ -22,6 +22,7 @@ there is no `<script>`, no `on*` handler, no `javascript:` href, and no colour t
   "name": "sofa",                    // what the picker shows
   "category": "living",              // living | bedroom | kitchen | bath | utility | other
   "keywords": ["couch", "settee"],   // search only — "couch" should find this
+  "sides": true,                     // optional: two sensible sides (bed, sofa) — editor offers a Second entity
   "size": { "w": 170, "h": 72 },     // default size when someone places it
   "viewBox": [0, 0, 100, 100],       // optional; this is the default
   // "footprint" is accepted for compatibility but unused: the light mask
