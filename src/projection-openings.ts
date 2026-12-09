@@ -182,7 +182,9 @@ export function openingSolids(
         for (let i = 0; i < rows; i++) {
           const top = z1 - h * i;
           const low = cellular ? top - h : top - h * 0.62;
-          const depth = cellular ? (i % 2 ? 1.2 : 2.6) : 2;
+          // `shutterFlipV` hangs it on the other face of the wall, for a window
+          // whose room is on the other side of the wall line.
+          const depth = (cellular ? (i % 2 ? 1.2 : 2.6) : 2) * (shutter.flip ? -1 : 1);
           pane(-half, depth, half, depth, paint, low, top, false, false);
         }
       }

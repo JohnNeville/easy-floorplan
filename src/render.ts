@@ -884,15 +884,39 @@ export function openingClearFraction(o: Opening, amount: number, secondAmount?: 
  * keeps {@link openingClearFraction}'s answer untouched; only real glass,
  * open or shut, is pinned to fully clear.
  */
+/**
+ * The share of light a shutter, shade or blind lets through, given how far
+ * open it is (0..1); undefined where none is bound, so an opening without one
+ * is judged on itself alone.
+ *
+ * Without `shutterTransmit` it keeps the reading every shutter has always had:
+ * up passes everything, down passes nothing, however far it has travelled.
+ * With it the shade is proportional — its open part passes everything and its
+ * closed part passes `shutterTransmit`, which is 0 for a blackout shade and
+ * about a third for a light-filtering one.
+ */
+export function shutterLightFactor(
+  o: Pick<Opening, "shutterTransmit">,
+  shutter: number | undefined,
+): number | undefined {
+  if (shutter === undefined) return undefined;
+  const s = Math.max(0, Math.min(1, shutter));
+  const t = o.shutterTransmit;
+  if (typeof t !== "number" || !Number.isFinite(t)) return s > 0 ? 1 : 0;
+  const closed = Math.max(0, Math.min(1, t));
+  return s + (1 - s) * closed;
+}
+
 export function glowClearFraction(
   o: Opening,
   amount: number,
   secondAmount?: number,
   shutter?: number,
 ): number {
-  if (shutter !== undefined && shutter <= 0) return 0;
-  if (openingGlassIsClear(o)) return 1;
-  return openingClearFraction(o, amount, secondAmount);
+  const through = shutterLightFactor(o, shutter);
+  if (through === 0) return 0;
+  const base = openingGlassIsClear(o) ? 1 : openingClearFraction(o, amount, secondAmount);
+  return base * (through ?? 1);
 }
 
 /**
@@ -910,7 +934,7 @@ export function glowClearSpan(
   secondAmount?: number,
   shutter?: number,
 ): [number, number] {
-  if (shutter !== undefined && shutter <= 0) return [0, 0];
+  if (shutterLightFactor(o, shutter) === 0) return [0, 0];
   if (openingGlassIsClear(o)) return [0, 1];
   return openingClearSpan(o, amount, secondAmount);
 }
@@ -6197,7 +6221,7 @@ export function sunReachScale(elevation: unknown): number {
  * travel a leaf has is not the gap it clears.
  */
 export function openingSunFraction(
-  o: Pick<Opening, "type" | "glazed" | "sunlight" | "motion">,
+  o: Pick<Opening, "type" | "glazed" | "sunlight" | "motion" | "shutterTransmit">,
   amount: number,
   /** How far the external shutter is open, or `undefined` when none is bound. */
   shutter?: number,
@@ -6206,7 +6230,10 @@ export function openingSunFraction(
   // than a reading: an opening switched out of the sunlight is wall to it,
   // however open, however glazed (issue #177).
   if (o.sunlight === false) return 0;
-  if (shutter !== undefined && shutter <= 0) return 0;
+  // A skylight's blind is read face-on below; every wall opening is judged by
+  // what its shade passes (see shutterLightFactor).
+  const through = openingIsSkylight(o) ? (shutter !== undefined && shutter <= 0 ? 0 : 1) : (shutterLightFactor(o, shutter) ?? 1);
+  if (through === 0) return 0;
   // A skylight is the one opening whose blind you see face-on, so it is the
   // one whose blind can be half down on the plan. Everything above is a wall
   // opening seen edge-on: however far its shutter has travelled, the drawing
@@ -6226,8 +6253,8 @@ export function openingSunFraction(
     const pane = openingGlassIsClear(o) ? 1 : Math.max(0, Math.min(1, amount));
     return pane * (shutter === undefined ? 1 : Math.max(0, Math.min(1, shutter)));
   }
-  if (openingGlassIsClear(o)) return 1;
-  return Math.max(0, Math.min(1, amount));
+  if (openingGlassIsClear(o)) return through;
+  return Math.max(0, Math.min(1, amount)) * through;
 }
 
 /**
@@ -6236,7 +6263,7 @@ export function openingSunFraction(
  * light in" is the question most callers are actually asking.
  */
 export function openingAdmitsSun(
-  o: Pick<Opening, "type" | "glazed" | "sunlight" | "motion">,
+  o: Pick<Opening, "type" | "glazed" | "sunlight" | "motion" | "shutterTransmit">,
   amount: number,
   shutter?: number,
 ): boolean {

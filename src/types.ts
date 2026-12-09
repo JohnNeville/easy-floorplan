@@ -541,6 +541,23 @@ export interface Opening {
    */
   shutterColor?: string;
   /**
+   * How far open a shade with **no entity** is drawn, as a percentage like a
+   * cover's position (0 closed, 100 open). The shades on most windows are
+   * pulled by hand and left where they are, so a plan wants one standing
+   * partway. Only read when {@link shutterStyle} is set and no
+   * {@link shutterEntity} is bound; default 30, which is 70% closed.
+   */
+  shutterPosition?: number;
+  /**
+   * The share of light a **closed** shade lets through, 0–1. Unset keeps the
+   * old reading, where a shutter is either up (all the light) or down (none).
+   * Set — even to 0 — the shade is proportional: `shutterTransmit: 0` is a
+   * blackout shade that blocks exactly what it covers, and `0.35` a light-
+   * filtering one that still passes a third of the sun when shut. A half-open
+   * shade passes its open half plus its filtered half.
+   */
+  shutterTransmit?: number;
+  /**
    * Flip the open/closed interpretation of {@link shutterEntity}, exactly as
    * {@link invert} does for `entity`. Not the same switch: a reed contact on a
    * hinged shutter commonly reports `on` when the panels are **shut** (the
