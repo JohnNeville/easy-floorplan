@@ -27,3 +27,12 @@ describe("furniture attribute", () => {
     expect(findSymbol(BUILTIN_SYMBOLS, "crib")?.sides).toBe(true);
   });
 });
+
+import { furnitureSides } from "./render";
+describe("sideAxis", () => {
+  it("splits along the length", () => {
+    const g = f({ type: "crib", x: 100, y: 100, w: 50, h: 100, angle: 0, entity: "a", secondaryEntity: "b", activeColor: "#f00", sideAxis: "h" });
+    const s = furnitureSides(g, () => "on");
+    expect(s.map((x) => [x.entity, x.y, x.h, x.w])).toEqual([["a", 125, 50, 50], ["b", 75, 50, 50]]);
+  });
+});

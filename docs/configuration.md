@@ -603,6 +603,8 @@ each lit half.
 
 `attribute` makes `stateColor` read that attribute of `entity` instead of its state — an air handler can go blue or red from a thermostat's `hvac_action` (`cooling`, `heating`).
 
+`sideAxis: h` splits the piece along its length instead of its width (a crib sensed head and foot); `entity` then drives the half at the front (+y as drawn).
+
 ```yaml
 - { id: bed, type: bed, 'x': 640, 'y': 400, w: 110, h: 150, angle: 180,
     entity: binary_sensor.bed_occupied_left,

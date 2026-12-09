@@ -7850,6 +7850,21 @@ export function furnitureSides(
     if (!entity) continue;
     const color = furnitureColor({ ...f, entity }, stateOf(entity));
     if (!color) continue;
+    if (f.sideAxis === "h") {
+      // Split along the length: `entity` takes the half at the piece's front
+      // (+y as drawn, before angle), `secondaryEntity` the far half.
+      const ly = (-side * flip * f.h) / 4;
+      out.push({
+        entity,
+        x: f.x - ly * Math.sin(rad),
+        y: f.y + ly * Math.cos(rad),
+        w: f.w,
+        h: f.h / 2,
+        angle: f.angle ?? 0,
+        color,
+      });
+      continue;
+    }
     const lx = (side * flip * f.w) / 4;
     out.push({
       entity,

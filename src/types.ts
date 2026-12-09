@@ -1595,6 +1595,13 @@ export interface Furniture {
    */
   secondaryEntity?: string;
   /**
+   * With a {@link secondaryEntity}: `"h"` splits the piece along its length
+   * instead of its width — a crib sensed head and foot rather than left and
+   * right. {@link entity} then drives the half at the piece's front (+y as
+   * drawn), `secondaryEntity` the far half.
+   */
+  sideAxis?: "h";
+  /**
    * Awning or curtain (issue #410): read the cover's position the other way
    * round, for a cover that reports 100 % where the piece is retracted. Only
    * pieces whose symbol has an `extend` read it. A dropout still draws the
