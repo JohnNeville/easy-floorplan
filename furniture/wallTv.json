@@ -69,5 +69,10 @@
         ]
       }
     ]
+  },
+  "glow": {
+    "color": "#9ecbff",
+    "radius": 160,
+    "width": 140
   }
 }
