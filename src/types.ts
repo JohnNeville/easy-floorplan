@@ -1398,6 +1398,7 @@ export type FurnitureType =
   | "wireShelving"
   | "car"
   | "bicycle"
+  | "pillar"
   | "trashCan"
   | "microwave"
   | "filingCabinet"

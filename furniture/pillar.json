@@ -1,0 +1,69 @@
+{
+  "id": "pillar",
+  "name": "support pillar",
+  "category": "structure",
+  "keywords": [
+    "column",
+    "post",
+    "support",
+    "boxed drain",
+    "chase"
+  ],
+  "size": {
+    "w": 50,
+    "h": 50
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 0,
+      "role": "body"
+    },
+    {
+      "line": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        100,
+        0,
+        0,
+        100
+      ],
+      "role": "line"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 50,
+      "depth": 50,
+      "height": 250
+    },
+    "parts": [
+      {
+        "box": [
+          50,
+          50,
+          250
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}
