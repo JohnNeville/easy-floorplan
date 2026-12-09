@@ -303,9 +303,12 @@ export interface IsoOpeningInput {
 
 /** Explicit window height uses the same units as wallHeight. */
 export function openingTop(o: { type: string; sill?: number; openingHeight?: number }, height: number): number {
-  return o.type === "window" && typeof o.openingHeight === "number" && Number.isFinite(o.openingHeight) && o.openingHeight > 0
-    ? Math.min(height, height * openingSill(o) + o.openingHeight)
-    : height * GLASS_FRACTION;
+  const explicit = typeof o.openingHeight === "number" && Number.isFinite(o.openingHeight) && o.openingHeight > 0;
+  if (o.type === "window" && explicit) return Math.min(height, height * openingSill(o) + o.openingHeight!);
+  // A door stands on the floor, so its height is its top: an 80 in door in a
+  // taller room no longer comes out at the same share of the wall as a short one.
+  if (o.type === "door" && explicit) return Math.min(height, o.openingHeight!);
+  return height * GLASS_FRACTION;
 }
 
 interface Span {

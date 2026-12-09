@@ -373,7 +373,11 @@ export interface Opening {
    * passages and skylights have no sill and ignore it.
    */
   sill?: number;
-  /** Glass height in plan units, measured above the sill; clamped to the wall. */
+  /**
+   * Glass height in plan units, measured above the sill; clamped to the wall.
+   * On a **door** it is the door's own height, measured from the floor (a door
+   * has no sill), so a room taller than the door shows the wall above it.
+   */
   openingHeight?: number;
   /** Window – Multipane: full-width panes ordered from bottom to top. */
   panes?: WindowPane[];
