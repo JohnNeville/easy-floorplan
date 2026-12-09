@@ -1,0 +1,134 @@
+{
+  "id": "heatPump",
+  "name": "heat pump (outdoor unit)",
+  "category": "outdoor",
+  "keywords": [
+    "mini split",
+    "air conditioner",
+    "condenser",
+    "a/c",
+    "platform"
+  ],
+  "size": {
+    "w": 95,
+    "h": 35
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "rect": [
+        4,
+        10,
+        92,
+        80
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "circle": [
+        30,
+        50,
+        24
+      ],
+      "role": "body"
+    },
+    {
+      "circle": [
+        30,
+        50,
+        5
+      ],
+      "role": "solid"
+    },
+    {
+      "line": [
+        60,
+        18,
+        92,
+        18
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        60,
+        34,
+        92,
+        34
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        60,
+        50,
+        92,
+        50
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        60,
+        66,
+        92,
+        66
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        60,
+        82,
+        92,
+        82
+      ],
+      "role": "line"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 95,
+      "depth": 35,
+      "height": 90
+    },
+    "parts": [
+      {
+        "box": [
+          95,
+          35,
+          22
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          92,
+          32,
+          68
+        ],
+        "position": [
+          1.5,
+          1.5,
+          22
+        ]
+      }
+    ]
+  }
+}

@@ -1408,6 +1408,8 @@ export type FurnitureType =
   | "wheeledBin"
   | "toolShed"
   | "securityCamera"
+  | "acCondenser"
+  | "heatPump"
   | "trashCan"
   | "microwave"
   | "filingCabinet"

@@ -101,7 +101,7 @@ describe("the shipped furniture library", () => {
       "cornerShowerCurved",
       "ladderShelf", "cornerShelf", "bookcase",
       "awning", "curtain",
-      "crib", "nightstand", "toybox", "trashCan", "microwave", "filingCabinet", "wallTv", "fireplace", "wallFireplace", "counterSink", "recliner", "officeChair", "printer", "wireShelving", "car", "bicycle", "pillar", "grill", "storageBench", "hoseReel", "adirondackChair", "storageChest", "hammock", "wheeledBin", "toolShed", "securityCamera",
+      "crib", "nightstand", "toybox", "trashCan", "microwave", "filingCabinet", "wallTv", "fireplace", "wallFireplace", "counterSink", "recliner", "officeChair", "printer", "wireShelving", "car", "bicycle", "pillar", "grill", "storageBench", "hoseReel", "adirondackChair", "storageChest", "hammock", "wheeledBin", "toolShed", "securityCamera", "acCondenser", "heatPump",
     ];
     for (const t of union) expect(BUILTIN_SYMBOLS[t], t).toBeTruthy();
     expect(Object.keys(BUILTIN_SYMBOLS).sort()).toEqual([...union].sort());
