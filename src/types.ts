@@ -1497,6 +1497,15 @@ export interface Furniture {
    */
   entity?: string;
   /**
+   * A second sensor for the other half of the piece — a bed with one
+   * occupancy sensor per side. Set, the piece stops recoloring as one and
+   * {@link entity} drives the half on its **left** (as drawn, before
+   * {@link angle}) while this drives the half on the **right**; `hand: left`
+   * swaps the sides. Each half lights in its own sensor's {@link stateColor} /
+   * {@link activeColor}, and says nothing while that sensor is off.
+   */
+  secondaryEntity?: string;
+  /**
    * Awning or curtain (issue #410): read the cover's position the other way
    * round, for a cover that reports 100 % where the piece is retracted. Only
    * pieces whose symbol has an `extend` read it. A dropout still draws the

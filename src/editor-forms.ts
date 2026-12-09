@@ -2336,6 +2336,18 @@ export function furnitureForm(
         ),
         selector: areaScopedEntity(areaScope, f.entity),
       },
+      // A second sensor lights the other half of the piece — one sensor per
+      // side of a bed. Offered on any piece that already has a first entity.
+      ...(f.entity && !findSymbol(catalog, f.type)?.extend
+        ? [
+            {
+              name: "secondaryEntity",
+              label: "Second entity",
+              helper: "Optional — a sensor for the right half (a bed's other side). The first entity then drives the left half",
+              selector: areaScopedEntity(areaScope, f.secondaryEntity),
+            },
+          ]
+        : []),
       // Some covers report 100 % where the awning is rolled in (issue #410).
       ...(findSymbol(catalog, f.type)?.extend
         ? [

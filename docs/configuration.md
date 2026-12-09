@@ -588,6 +588,22 @@ card visibility rules (state, numeric_state, screen, user, time, location, and l
   stateColor: [ { above: 80, color: green }, { above: 65, color: yellow }, { color: red } ] }
 ```
 
+### Two sensors on one piece (a bed with a side each)
+
+Give a piece a `secondaryEntity` and it stops recoloring as a whole. `entity` drives the
+half on its **left** (as drawn, before `angle`), `secondaryEntity` the half on its
+**right**; `hand: left` swaps them. Each half lights in its own sensor's `stateColor` /
+`activeColor` and shows nothing while the sensor is off, so an empty bed looks as it
+always did. In the 3D view, with `furniture3d` on, a thin slab at mattress height marks
+each lit half.
+
+```yaml
+- { id: bed, type: bed, 'x': 640, 'y': 400, w: 110, h: 150, angle: 180,
+    entity: binary_sensor.bed_occupied_left,
+    secondaryEntity: binary_sensor.bed_occupied_right,
+    activeColor: "#ff9800" }
+```
+
 ### Drawing your own
 
 The library will never have every piece of furniture — someone always has a wardrobe with

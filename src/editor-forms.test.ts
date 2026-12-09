@@ -2523,7 +2523,7 @@ describe("every field lands in exactly one panel group", () => {
   ];
   const FURNITURE_GROUPS = [
     ["type", "hand", "w", "h", "height3d", "elevationFrom", "angle"],
-    ["entity", "invert"],
+    ["entity", "secondaryEntity", "invert"],
     ["goToFloor", "tap_action", "hold_action", "double_tap_action", "showIcon"],
   ];
   const TRACKER_GROUPS = [["w", "h", "x", "y", "angle"], ["dotSize"]];
@@ -2629,6 +2629,11 @@ describe("every field lands in exactly one panel group", () => {
       furnitureForm({ ...f, type: "sectional", entity: "sensor.a" } as Furniture).fields,
       FURNITURE_GROUPS,
       "furniture sectional"
+    );
+    check(
+      furnitureForm({ ...f, type: "bed", entity: "binary_sensor.l", secondaryEntity: "binary_sensor.r" } as Furniture).fields,
+      FURNITURE_GROUPS,
+      "furniture with two sensors"
     );
     check(
       furnitureForm({ ...f, tap_action: { action: "toggle" } } as Furniture).fields,

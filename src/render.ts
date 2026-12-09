@@ -7556,6 +7556,66 @@ export function renderFurniture(
                 transform="translate(${f.x} ${f.y}) rotate(${f.angle ?? 0})${mirror}">${parts}</g>`;
 }
 
+/** One lit half of a two-sensor piece (see {@link Furniture.secondaryEntity}). */
+export interface FurnitureSide {
+  entity: string;
+  /** Centre of the half, in plan units, and its own box. */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  angle: number;
+  color: string;
+}
+
+/**
+ * The lit halves of a piece that has a {@link Furniture.secondaryEntity} — a
+ * bed with a presence sensor on each side. `entity` is the half on the left of
+ * the piece as drawn (negative local x), the secondary entity the right half;
+ * `hand: "left"` mirrors the piece, so it swaps them. A half whose sensor has
+ * no `stateColor` match and is not active is simply absent, so an empty bed
+ * keeps its static look. Pieces without a secondary entity have no sides.
+ */
+export function furnitureSides(
+  f: Furniture,
+  stateOf: (entity: string) => string | undefined,
+): FurnitureSide[] {
+  if (!f.secondaryEntity) return [];
+  const rad = ((f.angle ?? 0) * Math.PI) / 180;
+  const flip = f.hand === "left" ? -1 : 1;
+  const out: FurnitureSide[] = [];
+  const halves: Array<[string | undefined, number]> = [[f.entity, -1], [f.secondaryEntity, 1]];
+  for (const [entity, side] of halves) {
+    if (!entity) continue;
+    const color = furnitureColor({ ...f, entity }, stateOf(entity));
+    if (!color) continue;
+    const lx = (side * flip * f.w) / 4;
+    out.push({
+      entity,
+      x: f.x + lx * Math.cos(rad),
+      y: f.y + lx * Math.sin(rad),
+      w: f.w / 2,
+      h: f.h,
+      angle: f.angle ?? 0,
+      color,
+    });
+  }
+  return out;
+}
+
+/** Inset of a lit half from the piece's outline, so the drawing still shows around it. */
+const SIDE_INSET = 3;
+
+/** Flat overlay for {@link furnitureSides}: a tinted panel per lit half, over the glyph. */
+export function renderFurnitureSides(f: Furniture, sides: FurnitureSide[]): SVGTemplateResult {
+  return svg`${sides.map((s) => svg`<rect class="fp-furniture-side"
+      data-id=${cssIdent(f.id) ?? nothing} data-entity=${cssEntityId(s.entity) ?? nothing}
+      x=${-Math.max(1, s.w - 2 * SIDE_INSET) / 2} y=${-Math.max(1, s.h - 2 * SIDE_INSET) / 2}
+      width=${Math.max(1, s.w - 2 * SIDE_INSET)} height=${Math.max(1, s.h - 2 * SIDE_INSET)}
+      rx="4" fill=${s.color} fill-opacity="0.55" pointer-events="none"
+      transform="translate(${s.x} ${s.y}) rotate(${s.angle})" />`)}`;
+}
+
 /**
  * The piece as it stands right now (issue #196). A symbol with an `extend`
  * — the awning, the curtain — is drawn at its config size only when fully
