@@ -1,0 +1,94 @@
+{
+  "id": "toybox",
+  "name": "toy box",
+  "category": "bedroom",
+  "keywords": [
+    "toy chest",
+    "chest",
+    "storage bench",
+    "blanket chest",
+    "trunk"
+  ],
+  "size": {
+    "w": 60,
+    "h": 40
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 4,
+      "role": "body"
+    },
+    {
+      "rect": [
+        5,
+        8,
+        90,
+        84
+      ],
+      "rx": 3,
+      "role": "thin"
+    },
+    {
+      "line": [
+        5,
+        50,
+        95,
+        50
+      ],
+      "role": "detail"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 60,
+      "depth": 40,
+      "height": 46
+    },
+    "parts": [
+      {
+        "box": [
+          58,
+          38,
+          36
+        ],
+        "position": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "box": [
+          60,
+          40,
+          6
+        ],
+        "position": [
+          0,
+          0,
+          36
+        ]
+      },
+      {
+        "box": [
+          14,
+          3,
+          4
+        ],
+        "position": [
+          23,
+          0,
+          40
+        ]
+      }
+    ]
+  }
+}

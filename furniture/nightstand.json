@@ -1,0 +1,168 @@
+{
+  "id": "nightstand",
+  "name": "nightstand",
+  "category": "bedroom",
+  "keywords": [
+    "bedside",
+    "bedside table",
+    "side table",
+    "end table"
+  ],
+  "size": {
+    "w": 45,
+    "h": 40
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "rect": [
+        8,
+        10,
+        84,
+        40
+      ],
+      "role": "thin"
+    },
+    {
+      "circle": [
+        50,
+        30,
+        4
+      ],
+      "role": "detail"
+    },
+    {
+      "rect": [
+        8,
+        56,
+        84,
+        34
+      ],
+      "role": "thin"
+    },
+    {
+      "circle": [
+        50,
+        73,
+        4
+      ],
+      "role": "detail"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 45,
+      "depth": 40,
+      "height": 55
+    },
+    "parts": [
+      {
+        "box": [
+          3,
+          3,
+          6
+        ],
+        "position": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "box": [
+          3,
+          3,
+          6
+        ],
+        "position": [
+          40,
+          2,
+          0
+        ]
+      },
+      {
+        "box": [
+          3,
+          3,
+          6
+        ],
+        "position": [
+          2,
+          35,
+          0
+        ]
+      },
+      {
+        "box": [
+          3,
+          3,
+          6
+        ],
+        "position": [
+          40,
+          35,
+          0
+        ]
+      },
+      {
+        "box": [
+          43,
+          38,
+          45
+        ],
+        "position": [
+          1,
+          1,
+          6
+        ]
+      },
+      {
+        "box": [
+          45,
+          40,
+          4
+        ],
+        "position": [
+          0,
+          0,
+          51
+        ]
+      },
+      {
+        "box": [
+          35,
+          2,
+          16
+        ],
+        "position": [
+          5,
+          38,
+          31
+        ]
+      },
+      {
+        "box": [
+          35,
+          2,
+          16
+        ],
+        "position": [
+          5,
+          38,
+          10
+        ]
+      }
+    ]
+  }
+}

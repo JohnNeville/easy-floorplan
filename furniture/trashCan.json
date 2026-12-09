@@ -1,0 +1,93 @@
+{
+  "id": "trashCan",
+  "name": "trash can",
+  "category": "kitchen",
+  "keywords": [
+    "bin",
+    "garbage",
+    "rubbish",
+    "waste",
+    "recycling"
+  ],
+  "size": {
+    "w": 40,
+    "h": 30
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 14,
+      "role": "body"
+    },
+    {
+      "rect": [
+        10,
+        12,
+        80,
+        76
+      ],
+      "rx": 10,
+      "role": "thin"
+    },
+    {
+      "circle": [
+        50,
+        50,
+        10
+      ],
+      "role": "detail"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 40,
+      "depth": 30,
+      "height": 65
+    },
+    "parts": [
+      {
+        "box": [
+          38,
+          28,
+          58
+        ],
+        "position": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "box": [
+          40,
+          30,
+          5
+        ],
+        "position": [
+          0,
+          0,
+          58
+        ]
+      },
+      {
+        "box": [
+          10,
+          3,
+          2
+        ],
+        "position": [
+          15,
+          13.5,
+          63
+        ]
+      }
+    ]
+  }
+}

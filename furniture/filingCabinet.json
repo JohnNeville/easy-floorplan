@@ -1,0 +1,122 @@
+{
+  "id": "filingCabinet",
+  "name": "filing cabinet",
+  "category": "other",
+  "keywords": [
+    "file cabinet",
+    "drawers",
+    "office",
+    "storage"
+  ],
+  "size": {
+    "w": 40,
+    "h": 60
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 2,
+      "role": "body"
+    },
+    {
+      "line": [
+        0,
+        8,
+        100,
+        8
+      ],
+      "role": "thin"
+    },
+    {
+      "rect": [
+        12,
+        12,
+        76,
+        26
+      ],
+      "role": "thin"
+    },
+    {
+      "rect": [
+        12,
+        42,
+        76,
+        26
+      ],
+      "role": "thin"
+    },
+    {
+      "rect": [
+        12,
+        72,
+        76,
+        22
+      ],
+      "role": "thin"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 40,
+      "depth": 60,
+      "height": 100
+    },
+    "parts": [
+      {
+        "box": [
+          40,
+          57,
+          100
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          28,
+          3,
+          6
+        ],
+        "position": [
+          6,
+          57,
+          20
+        ]
+      },
+      {
+        "box": [
+          28,
+          3,
+          6
+        ],
+        "position": [
+          6,
+          57,
+          48
+        ]
+      },
+      {
+        "box": [
+          28,
+          3,
+          6
+        ],
+        "position": [
+          6,
+          57,
+          76
+        ]
+      }
+    ]
+  }
+}

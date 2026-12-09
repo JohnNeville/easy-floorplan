@@ -1,0 +1,99 @@
+{
+  "id": "microwave",
+  "name": "microwave",
+  "category": "kitchen",
+  "keywords": [
+    "over the range",
+    "oven",
+    "range hood",
+    "smart microwave"
+  ],
+  "size": {
+    "w": 55,
+    "h": 40
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "rect": [
+        6,
+        10,
+        66,
+        80
+      ],
+      "rx": 2,
+      "role": "thin"
+    },
+    {
+      "line": [
+        78,
+        10,
+        78,
+        90
+      ],
+      "role": "thin"
+    },
+    {
+      "rect": [
+        82,
+        16,
+        12,
+        22
+      ],
+      "role": "detail"
+    },
+    {
+      "rect": [
+        82,
+        44,
+        12,
+        36
+      ],
+      "role": "detail"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 55,
+      "depth": 40,
+      "height": 30
+    },
+    "parts": [
+      {
+        "box": [
+          55,
+          40,
+          30
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          38,
+          2,
+          22
+        ],
+        "position": [
+          4,
+          38,
+          4
+        ]
+      }
+    ]
+  }
+}

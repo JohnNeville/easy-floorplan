@@ -1305,7 +1305,13 @@ export type FurnitureType =
   | "quarterTub"
   | "cornerShowerCurved"
   | "awning"
-  | "curtain";
+  | "curtain"
+  | "crib"
+  | "nightstand"
+  | "toybox"
+  | "trashCan"
+  | "microwave"
+  | "filingCabinet";
 
 /**
  * Which end of an L-shaped sectional the chaise sits on, facing the sofa from
