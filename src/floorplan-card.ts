@@ -3328,7 +3328,9 @@ export class FloorplanCard extends LitElement {
                  onto a wall would be buried under it. Drawn in the isometric
                  view too, on the floor where its pool is — an off strip has
                  no icon of its own to fall back on (review on #372). -->
-            ${active.items.map((it) => {
+            ${glowItems.map((it) => {
+                // Over the expanded sources, so a strip listed among a device's
+                // glowPoints gets its dashed line like a strip device does.
                 const run = it.glow ? stripRun(it) : undefined;
                 return run
                   ? renderStripLine(run, glowPaint(it, renderHass?.states[it.entity])?.color)
