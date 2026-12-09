@@ -827,6 +827,35 @@ function clipWallToBox(
  * single-sensor `biparting` or double sash, where both leaves share one amount
  * and the mean of it is itself.
  */
+/**
+ * How far a bifold leaf folds when fully open, as the share of its closed
+ * width the free end is still from the hinged jamb. Not zero: a stack of
+ * folded panels has thickness, and a sliver is what keeps the symbol legible.
+ */
+export const BIFOLD_FOLDED = 0.12;
+
+/**
+ * Geometry of one bifold leaf of closed width `width` at `amount` open (0..1):
+ * two equal panels hinged in the middle, the outer one at the jamb, the inner
+ * one's free end sliding toward it along the wall. Positions are measured from
+ * the jamb, along the wall (`x`) and out into the room (`depth`).
+ *
+ * The middle hinge sits at the apex of an isosceles triangle whose base is the
+ * free end's distance `end` from the jamb and whose sides are the two panels,
+ * so it reaches `√((w/2)² − (end/2)²)` out: nothing shut, just under `w / 2`
+ * fully folded — half the depth a swinging leaf of the same width sweeps.
+ */
+export function bifoldFold(
+  width: number,
+  amount: number,
+): { end: number; hinge: { x: number; depth: number } } {
+  const a = Math.max(0, Math.min(1, amount));
+  const end = width * (1 - a * (1 - BIFOLD_FOLDED));
+  const panel = width / 2;
+  const depth = Math.sqrt(Math.max(0, panel * panel - (end / 2) * (end / 2)));
+  return { end, hinge: { x: end / 2, depth } };
+}
+
 export function openingClearFraction(o: Opening, amount: number, secondAmount?: number): number {
   // Nothing in the gap, so all of it is always clear (issue #309) — the
   // mirror of the fixed pane below, and asked first for the same reason: a
@@ -848,6 +877,10 @@ export function openingClearFraction(o: Opening, amount: number, secondAmount?: 
   // #272), so nothing of it is left in the gap: open it and the whole width is
   // clear. One leaf, so `secondAmount` has nothing to average with.
   if (openingMotion(o) === "awning") return a1;
+  // A folded door still leaves its stack of panels in the frame, so it never
+  // clears quite all of it. A double is two folds, one from each jamb.
+  if (openingMotion(o) === "bifold")
+    return (1 - BIFOLD_FOLDED) * (openingSash(o) === "double" ? (a1 + a2) / 2 : a1);
   switch (sliderStyleOf(o)) {
     case "biparting":
       // Each leaf recesses into its own wall, so between them they can clear
@@ -3479,7 +3512,7 @@ export function skylightWidth(o: Pick<Opening, "type" | "length" | "width">): nu
  */
 export function openingMotion(
   o: Pick<Opening, "motion" | "type">,
-): "swing" | "slide" | "roll" | "fixed" | "awning" {
+): "swing" | "slide" | "roll" | "fixed" | "awning" | "bifold" {
   if (openingIsSkylight(o)) return "awning";
   return o.motion ?? "swing";
 }
@@ -3572,7 +3605,8 @@ export function sliderStyleHasTwoLeaves(style: SliderStyle): boolean {
  */
 export function openingHasTwoLeaves(o: Opening): boolean {
   if (openingIsPassage(o)) return false;
-  return openingMotion(o) === "swing"
+  const motion = openingMotion(o);
+  return motion === "swing" || motion === "bifold"
     ? openingSash(o) === "double"
     : sliderStyleHasTwoLeaves(sliderStyleOf(o));
 }
@@ -3612,7 +3646,8 @@ export function defaultSash(type: OpeningType): "single" | "double" {
  * wrong the moment a door could have two leaves.
  */
 export function openingSash(o: Opening): "single" | "double" {
-  return openingMotion(o) === "swing" ? (o.sash ?? defaultSash(o.type)) : defaultSash(o.type);
+  const motion = openingMotion(o);
+  return motion === "swing" || motion === "bifold" ? (o.sash ?? defaultSash(o.type)) : defaultSash(o.type);
 }
 
 /**
@@ -4919,6 +4954,27 @@ export function renderOpening(o: Opening, style: OpeningStyle): SVGTemplateResul
         }
         <line x1=${-half} y1="0" x2=${half} y2="0"
               stroke=${color} stroke-width=${t} />`;
+  } else if (openingMotion(o) === "bifold") {
+    // Folding door: each leaf is two panels hinged in the middle. Drawn as the
+    // zig-zag it is in plan — jamb, middle hinge, free end — which pushes out
+    // into the room by at most half the leaf's width as it folds, so it needs
+    // half the clearance a swinging leaf of the same width does.
+    const two = openingSash(o) === "double";
+    const leafW = two ? half : o.length;
+    const leaf = (jamb: number, dir: 1 | -1, tn: string, a: number) => {
+      const { end, hinge } = bifoldFold(leafW, a);
+      const pts = `${jamb},0 ${jamb + dir * hinge.x},${-hinge.depth} ${jamb + dir * end},0`;
+      return svg`
+        <polyline class="fp-bifold-leaf" points=${pts} fill="none" stroke=${tn}
+                  stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+        <circle cx=${jamb + dir * hinge.x} cy=${-hinge.depth} r="2" fill=${tn} />`;
+    };
+    body = svg`
+        <line x1=${-half} y1=${-cutH / 2} x2=${-half} y2=${cutH / 2} stroke=${color} stroke-width="2" />
+        <line x1=${half} y1=${-cutH / 2} x2=${half} y2=${cutH / 2} stroke=${color} stroke-width="2" />
+        <!-- the track the free end slides along -->
+        <line x1=${-half} y1="0" x2=${half} y2="0" stroke=${color} stroke-width="0.75" opacity="0.5" />
+        ${two ? svg`${leaf(-half, 1, tone, amt)}${leaf(half, -1, tone2, amt2)}` : leaf(-half, 1, tone, amt)}`;
   } else if (openingMotion(o) === "awning") {
     // Top-hinged window (issue #272): hinged at its head, swinging out at the
     // sill. "My windows are hinged at the top and swing out at the bottom."

@@ -3,7 +3,7 @@ import { windowPanes } from "./window-panes";
 import type { Opening } from "./types";
 import { cssColor, cssColorOr, cssNumber } from "./css-safe";
 import {
-  WALL_THICKNESS, openingMotion, openingSash, openingSashSpan, openingIsGlazed, sliderStyleOf,
+  WALL_THICKNESS, bifoldFold, openingMotion, openingSash, openingSashSpan, openingIsGlazed, sliderStyleOf,
   openingIsSkylight, openingIsPassage, skylightWidth, type OpeningStyle,
 } from "./render";
 import { SKIN_ACCENT } from "./skins";
@@ -124,6 +124,17 @@ export function openingSolids(
       swing(-half, two ? half : -half, width, amount, amount2);
     }
     if (!two && width < o.length) pane(-half + width, 0, half, 0, cssColor(style.color), z0, z1, true);
+  } else if (motion === "bifold") {
+    // Two panels per leaf, hinged in the middle: the outer one at the jamb, the
+    // inner one's free end sliding toward it (see bifoldFold).
+    const two = openingSash(o) === "double";
+    const leaf = (jamb: number, dir: 1 | -1, a: number, paint: string) => {
+      const { end, hinge } = bifoldFold(two ? half : o.length, a);
+      pane(jamb, 0, jamb + dir * hinge.x, -hinge.depth, paint);
+      pane(jamb + dir * hinge.x, -hinge.depth, jamb + dir * end, 0, paint);
+    };
+    leaf(-half, 1, amount, color);
+    if (two) leaf(half, -1, amount2, color2);
   } else if (motion === "fixed") {
     pane(-half, 0, half, 0, cssColor(style.color));
   } else if (motion === "roll") {

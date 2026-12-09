@@ -383,6 +383,8 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
         // below, a layer over any opening, and naming it here read as the
         // place to set one up.
         opt("roll", "Roll up (garage)"),
+        // Folding door: two panels hinged in the middle, half the depth of a swing.
+        ...(o.type === "door" ? [opt("bifold", "Bifold (folding)")] : []),
         // Windows only (issue #218). A bay or picture window is an ordinary
         // thing to draw; a door that cannot open is a wall, and offering it
         // here would only invite drawing one. A hand-written config may still
@@ -461,13 +463,15 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
   // Leaf count, for anything hinged. Offered on doors too: a double door is
   // as ordinary as a double casement, and was previously undrawable — every
   // door came out as one leaf spanning the whole opening, however wide.
-  if (!skylight && !passage && motion === "swing") {
+  if (!skylight && !passage && (motion === "swing" || motion === "bifold")) {
     const door = o.type === "door";
     fields.push({
       name: "sash",
       label: door ? "Leaves" : "Sashes",
       helper: door
-        ? "Double = two leaves meeting in the middle, hinged at each jamb"
+        ? motion === "bifold"
+          ? "Double = two folds, one from each jamb, meeting in the middle — a closet's pair"
+          : "Double = two leaves meeting in the middle, hinged at each jamb"
         : "Single = one full-width sash",
       selector: door
         ? dropdown(opt("single", "Single (one leaf)"), opt("double", "Double (two leaves)"))
@@ -527,14 +531,14 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
   });
   // Hinge applies to anything with ONE hinged leaf. A double is hinged at both
   // jambs, so there is no side left to choose.
-  if (!passage && motion === "swing" && openingSash(o) === "single") {
+  if (!passage && (motion === "swing" || motion === "bifold") && openingSash(o) === "single") {
     fields.push({
       name: "hinge",
       label: "Hinge",
       selector: dropdown(opt("left", "Left"), opt("right", "Right")),
     });
   }
-  if (!skylight && !passage && motion === "swing") {
+  if (!skylight && !passage && (motion === "swing" || motion === "bifold")) {
     fields.push({
       name: "opens",
       label: "Opens",
@@ -950,8 +954,8 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
         }
         else if (k === "motion") {
           const motion =
-            v === "slide" || v === "roll" || v === "fixed" || v === "awning"
-              ? (v as "slide" | "roll" | "fixed" | "awning")
+            v === "slide" || v === "roll" || v === "fixed" || v === "awning" || v === "bifold"
+              ? (v as "slide" | "roll" | "fixed" | "awning" | "bifold")
               : undefined;
           out.motion = motion;
           // sliderStyle only applies while sliding — drop it when switching
