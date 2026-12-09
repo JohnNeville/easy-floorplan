@@ -36,3 +36,14 @@ describe("sideAxis", () => {
     expect(s.map((x) => [x.entity, x.y, x.h, x.w])).toEqual([["a", 125, 50, 50], ["b", 75, 50, 50]]);
   });
 });
+
+import { collectWatchedEntities } from "./render";
+describe("watched entities", () => {
+  it("includes a two-sensor piece's second entity", () => {
+    const cfg = { type: "x", floors: [{ id: "a", name: "a", walls: [], openings: [], items: [], texts: [], trackers: [], areas: [], roofs: [], panels: [],
+      furniture: [{ id: "b", type: "bed", x: 0, y: 0, w: 10, h: 10, entity: "binary_sensor.a", secondaryEntity: "binary_sensor.b" }] }] } as never;
+    const ids = collectWatchedEntities(cfg);
+    expect(ids.has("binary_sensor.a")).toBe(true);
+    expect(ids.has("binary_sensor.b")).toBe(true);
+  });
+});
