@@ -1,0 +1,163 @@
+{
+  "id": "fireplace",
+  "name": "fireplace",
+  "category": "living",
+  "keywords": [
+    "electric fireplace",
+    "hearth",
+    "stove",
+    "chimney",
+    "flames",
+    "insert",
+    "media wall"
+  ],
+  "size": {
+    "w": 130,
+    "h": 35
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "role": "body"
+    },
+    {
+      "rect": [
+        11,
+        16,
+        78,
+        70
+      ],
+      "rx": 2,
+      "role": "thin"
+    },
+    {
+      "repeat": 6,
+      "step": [
+        11,
+        0
+      ],
+      "part": {
+        "line": [
+          17,
+          78,
+          20,
+          48
+        ],
+        "role": "detail"
+      }
+    },
+    {
+      "repeat": 5,
+      "step": [
+        11,
+        0
+      ],
+      "part": {
+        "line": [
+          22.5,
+          78,
+          25,
+          58
+        ],
+        "role": "detail"
+      }
+    },
+    {
+      "line": [
+        11,
+        86,
+        89,
+        86
+      ],
+      "role": "line"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 130,
+      "depth": 35,
+      "height": 100
+    },
+    "parts": [
+      {
+        "box": [
+          130,
+          35,
+          6
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          130,
+          6,
+          100
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          14,
+          29,
+          100
+        ],
+        "position": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "box": [
+          14,
+          29,
+          100
+        ],
+        "position": [
+          116,
+          6,
+          0
+        ]
+      },
+      {
+        "box": [
+          102,
+          29,
+          16
+        ],
+        "position": [
+          14,
+          6,
+          84
+        ]
+      },
+      {
+        "box": [
+          70,
+          3,
+          30
+        ],
+        "position": [
+          30,
+          8,
+          10
+        ]
+      }
+    ]
+  }
+}
