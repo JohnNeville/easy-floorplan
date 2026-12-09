@@ -1,0 +1,160 @@
+{
+  "id": "recliner",
+  "name": "recliner",
+  "category": "living",
+  "keywords": [
+    "armchair",
+    "lounge chair",
+    "reclining chair",
+    "nursery glider",
+    "easy chair"
+  ],
+  "size": {
+    "w": 85,
+    "h": 95
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 12,
+      "role": "body"
+    },
+    {
+      "rect": [
+        8,
+        4,
+        84,
+        24
+      ],
+      "rx": 8,
+      "role": "thin"
+    },
+    {
+      "rect": [
+        0,
+        22,
+        18,
+        78
+      ],
+      "rx": 6,
+      "role": "thin"
+    },
+    {
+      "rect": [
+        82,
+        22,
+        18,
+        78
+      ],
+      "rx": 6,
+      "role": "thin"
+    },
+    {
+      "rect": [
+        24,
+        34,
+        52,
+        44
+      ],
+      "rx": 6,
+      "role": "detail"
+    },
+    {
+      "line": [
+        24,
+        84,
+        76,
+        84
+      ],
+      "role": "line"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 85,
+      "depth": 95,
+      "height": 100
+    },
+    "parts": [
+      {
+        "box": [
+          85,
+          95,
+          22
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          55,
+          52,
+          14
+        ],
+        "position": [
+          15,
+          26,
+          22
+        ]
+      },
+      {
+        "box": [
+          85,
+          24,
+          70
+        ],
+        "position": [
+          0,
+          0,
+          22
+        ]
+      },
+      {
+        "box": [
+          15,
+          70,
+          28
+        ],
+        "position": [
+          0,
+          24,
+          22
+        ]
+      },
+      {
+        "box": [
+          15,
+          70,
+          28
+        ],
+        "position": [
+          70,
+          24,
+          22
+        ]
+      },
+      {
+        "box": [
+          55,
+          10,
+          24
+        ],
+        "position": [
+          15,
+          84,
+          12
+        ]
+      }
+    ]
+  }
+}
