@@ -1,0 +1,133 @@
+{
+  "id": "printer",
+  "name": "printer / scanner",
+  "category": "living",
+  "keywords": [
+    "all-in-one",
+    "scanner",
+    "copier",
+    "epson",
+    "inkjet"
+  ],
+  "size": {
+    "w": 46,
+    "h": 38
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 7,
+      "role": "body"
+    },
+    {
+      "rect": [
+        8,
+        9,
+        84,
+        60
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "line": [
+        8,
+        22,
+        92,
+        22
+      ],
+      "role": "line"
+    },
+    {
+      "rect": [
+        22,
+        76,
+        56,
+        14
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "line": [
+        30,
+        83,
+        70,
+        83
+      ],
+      "role": "line"
+    },
+    {
+      "circle": [
+        86,
+        83,
+        3
+      ],
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 46,
+      "depth": 38,
+      "height": 28
+    },
+    "parts": [
+      {
+        "box": [
+          46,
+          38,
+          16
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          42,
+          28,
+          8
+        ],
+        "position": [
+          2,
+          3,
+          16
+        ]
+      },
+      {
+        "box": [
+          42,
+          5,
+          4
+        ],
+        "position": [
+          2,
+          3,
+          24
+        ]
+      },
+      {
+        "box": [
+          26,
+          4,
+          2
+        ],
+        "position": [
+          10,
+          31,
+          16
+        ]
+      }
+    ]
+  }
+}

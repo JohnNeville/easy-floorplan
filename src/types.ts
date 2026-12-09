@@ -1133,6 +1133,12 @@ export interface FloorItem {
    * brighter than a night-light; the pool still never goes past fully opaque,
    * and still follows the light's own brightness.
    */
+  /**
+   * Cast light from a number entity: `glowMax` is its full level (a hood light
+   * that runs 0-2 sets 2). The pool is off at 0 and scales with the value, as a
+   * dimmer's does with its brightness.
+   */
+  glowMax?: number;
   glowIntensity?: number;
   /**
    * Color for a light that cannot report one — a brightness-only or on/off
@@ -1388,6 +1394,8 @@ export type FurnitureType =
   | "nightstand"
   | "toybox"
   | "officeChair"
+  | "printer"
+  | "wireShelving"
   | "trashCan"
   | "microwave"
   | "filingCabinet"

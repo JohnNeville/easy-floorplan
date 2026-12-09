@@ -9,6 +9,7 @@ import { validateYCoordinates } from "./config-coordinates";
 import { floorSwitcherClasses, floorSwitcherStyles } from "./floor-switcher";
 import { isBlankPlan, isInCardPicker, pickerPreviewConfig, pickerPreviewHass } from "./picker-preview";
 import type {
+  HassEntity,
   HomeAssistant,
   FloorplanCardConfig,
   FloorItem,
@@ -2960,10 +2961,23 @@ export class FloorplanCard extends LitElement {
       const src = furnitureGlowSources(f, f.entity ? renderHass?.states[f.entity] : undefined, glowCatalog);
       return src ? [src] : [];
     });
+    // A number (a hood light that dims 0-2) casts like a dimmer: the item's
+    // `glowMax` is its full level, and a stand-in light state carries the
+    // brightness. The badge keeps reading the real entity.
+    const numericGlowStates: Record<string, HassEntity> = {};
+    const glowBase = active.items.map((it) => {
+      if (!it.glow || !it.entity || typeof it.glowMax !== "number" || !(it.glowMax > 0)) return it;
+      const v = Number(renderHass?.states[it.entity]?.state);
+      const level = Number.isFinite(v) ? Math.max(0, Math.min(1, v / it.glowMax)) : 0;
+      const key = `fp-numglow:${it.id}`;
+      numericGlowStates[key] = { entity_id: key, state: level > 0 ? "on" : "off", attributes: { brightness: Math.round(level * 255) } } as unknown as HassEntity;
+      return { ...it, entity: key };
+    });
+    const hasNumericGlow = Object.keys(numericGlowStates).length > 0;
     const glowItems: FloorItem[] = glowSources(
-      furnitureGlows.length ? [...active.items, ...furnitureGlows.flatMap((g) => g.items)] : active.items);
-    const glowStates = furnitureGlows.length
-      ? { ...renderHass?.states, ...Object.fromEntries(furnitureGlows.map((g) => [g.key, g.state])) }
+      furnitureGlows.length ? [...glowBase, ...furnitureGlows.flatMap((g) => g.items)] : glowBase);
+    const glowStates = furnitureGlows.length || hasNumericGlow
+      ? { ...renderHass?.states, ...numericGlowStates, ...Object.fromEntries(furnitureGlows.map((g) => [g.key, g.state])) }
       : renderHass?.states;
     const castsLight = c.sunDimming || glowItems.length > 0;
     const lightWalls = castsLight
