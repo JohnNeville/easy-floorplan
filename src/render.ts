@@ -536,15 +536,19 @@ export function furnitureGlowSource(
   const key = `fp-furniture-glow:${f.id}`;
   const lit = entityIsActive(f.entity, state?.state);
   const width = f.glowWidth ?? def?.width;
+  // The beam's bearing on the plan: the piece's own front plus any turn.
+  const bearing = (f.angle ?? 0) + (f.glowDirection ?? 0);
+  const out = typeof f.glowOffset === "number" && Number.isFinite(f.glowOffset) ? f.glowOffset : 0;
+  const rad = (bearing * Math.PI) / 180;
   const item = {
     id: key,
     entity: key,
-    x: f.x,
-    y: f.y,
+    x: f.x + Math.sin(rad) * out,
+    y: f.y - Math.cos(rad) * out,
     glow: true,
     glowRadius: f.glowRadius ?? def?.radius,
     glowColor: f.glowColor ?? def?.color,
-    ...(width !== undefined ? { glowWidth: width, glowDirection: (f.angle ?? 0) + (f.glowDirection ?? 0) } : {}),
+    ...(width !== undefined ? { glowWidth: width, glowDirection: bearing } : {}),
   } as FloorItem;
   return { item, key, state: { entity_id: key, state: lit ? "on" : "off", attributes: {} } as unknown as HassEntity };
 }

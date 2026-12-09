@@ -1557,6 +1557,13 @@ export interface Furniture {
    */
   glowDirection?: number;
   /**
+   * How far in front of the piece the light starts, in canvas units, along the
+   * beam's direction ({@link glowDirection}, or the piece's own front). Walls
+   * stop light, and a fireplace in a niche or a TV against a wall would
+   * otherwise start its pool inside the wall that boxes it in. Default 0.
+   */
+  glowOffset?: number;
+  /**
    * Pinned in place in the editor (issue #191): selects and edits normally, but
    * never moves, and yields the click to anything unlocked under the pointer.
    * See {@link Wall.locked} for why it stays selectable.

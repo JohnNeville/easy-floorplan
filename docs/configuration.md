@@ -618,6 +618,7 @@ fireplace) light in their own colour and reach, and anything set on the piece wi
 | `glowRadius` | Pool radius in canvas units. Default: the symbol's, else 140. |
 | `glowColor` | Colour of the light. Default: the symbol's — a TV's cool blue, a fireplace's amber. |
 | `glowWidth` | Beam opening in degrees. Under 360 lights a cone instead of a pool. |
+| `glowOffset` | How far in front of the piece the light starts, along the beam, in canvas units. Moves it out of the wall that boxes a niche or a wall-hung TV in, since walls stop light. Default 0. |
 | `glowDirection` | Where the cone points, in degrees clockwise from the piece's own front (its top as drawn), so the beam turns with the piece. Only read while `glowWidth` is under 360. |
 
 ```yaml
