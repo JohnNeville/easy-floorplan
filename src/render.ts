@@ -516,6 +516,40 @@ export function furnitureColor(f: Furniture, state: string | undefined): string 
 }
 
 /**
+ * A piece of furniture that casts light (`glow`), as the device the glow
+ * machinery already understands. The pool, the walls that stop it and the
+ * night-dimming it clears are all a device's, so a lit TV is drawn exactly as a
+ * lamp at the same spot is and cannot drift from it.
+ *
+ * The piece's entity need not be a light, so the item points at a stand-in
+ * state keyed by `key`: `on` while the real entity reads as active (`playing`,
+ * `open`, `on`…), `off` otherwise. The caller adds that state to the map it
+ * hands the glow code. Nothing is returned without `glow` and an entity.
+ */
+export function furnitureGlowSource(
+  f: Furniture,
+  state: HassEntity | undefined,
+  catalog: SymbolCatalog = BUILTIN_SYMBOLS,
+): { item: FloorItem; key: string; state: HassEntity } | undefined {
+  if (!f.glow || !f.entity) return undefined;
+  const def = findSymbol(catalog, f.type)?.glow;
+  const key = `fp-furniture-glow:${f.id}`;
+  const lit = entityIsActive(f.entity, state?.state);
+  const width = f.glowWidth ?? def?.width;
+  const item = {
+    id: key,
+    entity: key,
+    x: f.x,
+    y: f.y,
+    glow: true,
+    glowRadius: f.glowRadius ?? def?.radius,
+    glowColor: f.glowColor ?? def?.color,
+    ...(width !== undefined ? { glowWidth: width, glowDirection: (f.angle ?? 0) + (f.glowDirection ?? 0) } : {}),
+  } as FloorItem;
+  return { item, key, state: { entity_id: key, state: lit ? "on" : "off", attributes: {} } as unknown as HassEntity };
+}
+
+/**
  * Resolve the live fill color for an {@link Area} bound to an entity (issue #6),
  * mirroring {@link furnitureColor}: `stateColor` rules win, then `activeColor`
  * while the entity is active, else undefined so the static `color` applies.

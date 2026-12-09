@@ -105,6 +105,7 @@ import {
   renderFurniture,
   shownPieces,
   furnitureColor,
+  furnitureGlowSource,
   furnitureAccessibleName,
   furnitureActionForGesture,
   furnitureFloorTarget,
@@ -2904,7 +2905,18 @@ export class FloorplanCard extends LitElement {
     // Only when something actually casts light. A plan with no lit pools and
     // no sun dimming never reads these walls, and this is on the path of every
     // state change the card takes.
-    const castsLight = c.sunDimming || active.items.some((it) => it.glow);
+    // Furniture that casts light (a lit TV, a fireplace) joins the devices as
+    // light sources, so it gets their pool, wall blocking and night clearing.
+    const glowCatalog = symbolCatalog(c.symbols);
+    const furnitureGlows = active.furniture.flatMap((f) => {
+      const src = furnitureGlowSource(f, f.entity ? renderHass?.states[f.entity] : undefined, glowCatalog);
+      return src ? [src] : [];
+    });
+    const glowItems: FloorItem[] = furnitureGlows.length ? [...active.items, ...furnitureGlows.map((g) => g.item)] : active.items;
+    const glowStates = furnitureGlows.length
+      ? { ...renderHass?.states, ...Object.fromEntries(furnitureGlows.map((g) => [g.key, g.state])) }
+      : renderHass?.states;
+    const castsLight = c.sunDimming || glowItems.some((it) => it.glow);
     const lightWalls = castsLight
       ? wallsLightPassesThrough(blockingWallSegments, effectiveOpenings, (o) =>
         // Both leaves, and the travel each style actually has (issue #145):
@@ -2994,8 +3006,8 @@ export class FloorplanCard extends LitElement {
     const sunDimMaskId = `${this._glowIdBase}-sundim`;
     const sunDimMask = c.sunDimming
       ? renderSunDimMask(
-        active.items,
-        renderHass?.states,
+        glowItems,
+        glowStates,
         c.width,
         c.height,
         sunDimMaskId,
@@ -3220,9 +3232,9 @@ export class FloorplanCard extends LitElement {
               )}
             <g class="fp-glows"
                mask=${furniture.length ? `url(#${this._glowIdBase}-mask)` : nothing}>
-              ${active.items.map((it, i) => {
+              ${glowItems.map((it, i) => {
                 if (!it.glow) return nothing;
-                const paint = glowPaint(it, renderHass?.states[it.entity]);
+                const paint = glowPaint(it, glowStates?.[it.entity]);
                 // Walls block the pool (issue #108) — light stops at the room.
                 return paint
                   ? renderGlow(it, paint, `${this._glowIdBase}-${i}`, lightWalls)

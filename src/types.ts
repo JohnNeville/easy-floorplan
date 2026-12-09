@@ -1512,6 +1512,26 @@ export interface Furniture {
   /** Color while `entity` is active. Used when no {@link stateColor} rule matches. */
   activeColor?: string;
   /**
+   * Cast light while {@link entity} is active — a TV that lights the room when
+   * it is playing, a fireplace that glows while it burns. Works like a device's
+   * {@link FloorItem.glow}: a pool at the piece's centre, blocked by walls,
+   * mixing with other lights and clearing the night dimming. Needs an entity,
+   * and any entity will do: `on`, `playing` and `open` all count as lit.
+   */
+  glow?: boolean;
+  /** Radius of the pool in canvas units. Defaults to the symbol's own, else {@link DEFAULT_GLOW_RADIUS}. */
+  glowRadius?: number;
+  /** Colour of the light. Defaults to the symbol's own — a TV's cool blue, a fireplace's amber. */
+  glowColor?: string;
+  /** Opening of the beam in degrees; under 360 lights a cone out of the piece's front, as a spot does. */
+  glowWidth?: number;
+  /**
+   * Which way the cone points, in degrees clockwise from the piece's own front
+   * (its top as drawn), so the beam follows the piece when it is rotated.
+   * Only read while {@link glowWidth} is under 360.
+   */
+  glowDirection?: number;
+  /**
    * Pinned in place in the editor (issue #191): selects and edits normally, but
    * never moves, and yields the click to anything unlocked under the pointer.
    * See {@link Wall.locked} for why it stays selectable.

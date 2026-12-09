@@ -588,6 +588,27 @@ card visibility rules (state, numeric_state, screen, user, time, location, and l
   stateColor: [ { above: 80, color: green }, { above: 65, color: yellow }, { color: red } ] }
 ```
 
+### Furniture that casts light (a TV, a fireplace)
+
+Give a piece an `entity` and turn `glow` on, and it lights the room while that entity is
+active — `on`, `playing`, `open`, whatever the domain counts as lit. It is the same light a
+device's `glow` casts: a pool centred on the piece, stopped by walls, mixing with other
+lights and clearing the night dimming. Symbols that carry defaults (the TV, the wall TV, the
+fireplace) light in their own colour and reach, and anything set on the piece wins.
+
+| Field | Description |
+| --- | --- |
+| `glow` | `true` casts light while `entity` is active. |
+| `glowRadius` | Pool radius in canvas units. Default: the symbol's, else 140. |
+| `glowColor` | Colour of the light. Default: the symbol's — a TV's cool blue, a fireplace's amber. |
+| `glowWidth` | Beam opening in degrees. Under 360 lights a cone instead of a pool. |
+| `glowDirection` | Where the cone points, in degrees clockwise from the piece's own front (its top as drawn), so the beam turns with the piece. Only read while `glowWidth` is under 360. |
+
+```yaml
+- { id: tv, type: tv, 'x': 300, 'y': 120, w: 90, h: 8, angle: 180,
+    entity: media_player.living_room_tv, glow: true, glowWidth: 110 }
+```
+
 ### Drawing your own
 
 The library will never have every piece of furniture — someone always has a wardrobe with
