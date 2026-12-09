@@ -127,6 +127,8 @@ import {
   wallsLightPassesThrough,
   wallsThatBlock,
   isRailing,
+  isLowWall,
+  isParapet,
   openingClearFraction,
   glowClearSpan,
   areaLabelPoint,
@@ -2977,7 +2979,7 @@ export class FloorplanCard extends LitElement {
       drop: c.skylightDrop,
       // Where the light comes in over a balcony's edge rather than through
       // an opening. Kept out of blockingWallSegments, so passed on their own.
-      railings: roomWallSegments.filter((w) => isRailing(w) && !w.divider),
+      railings: roomWallSegments.filter((w) => isLowWall(w) && !w.divider),
     };
     // The moon (issue #201), where it is at the moment being drawn: the
     // replayed one during replay, so a replayed night shows that night's moon.
@@ -3327,7 +3329,7 @@ export class FloorplanCard extends LitElement {
             ${(standing ? flatWallSegments : roomWallSegments).map(
                 (w) => svg`
                 <g class="fp-wall-neon"><line x1=${w.x1} y1=${w.y1} x2=${w.x2} y2=${w.y2}
-                      class="wall fp-wall ${isRailing(w) ? "railing" : ""}"
+                      class="wall fp-wall ${isRailing(w) ? "railing" : isParapet(w) ? "parapet" : ""}"
                       data-id=${cssIdent(w.id) ?? nothing}
                       mask=${`url(#${this._wallMaskId})`}
                       style=${w.divider ? dividerStrokeStyle() : wallStrokeStyle(w.thickness, w.kind)}

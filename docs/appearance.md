@@ -330,6 +330,19 @@ passage that carried them comes back as a plain door.
 In the [3D view](#3d-view) the wall is cut for a passage as for a door, and
 nothing stands in the gap but its shutter.
 
+## Parapet walls
+
+A **parapet** is the solid low wall round a patio or roof terrace. Set a wall's **Kind** to
+**Parapet** and it keeps a wall's full weight on the plan — it is masonry, not a rail — but
+lamp light and sunlight carry on over it and it seals off no dead space, exactly as with a
+[railing](#balcony-railings). In the 3D view it stands at 40% of the wall height (a railing
+stands at half), or 40% of the wall's own `height` when it sets one.
+
+```yaml
+walls:
+  - { id: patio-south, x1: 220, y1: 380, x2: 540, y2: 380, kind: parapet }
+```
+
 ## Balcony railings
 
 In **3D view**, railings stand at half the configured wall height and retain

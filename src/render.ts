@@ -2316,6 +2316,16 @@ export function isRailing(w: Pick<Wall, "kind">): boolean {
   return w.kind === "railing";
 }
 
+/** Whether a wall is a parapet: a solid low wall that lets light carry on over it. */
+export function isParapet(w: Pick<Wall, "kind">): boolean {
+  return w.kind === "parapet";
+}
+
+/** A wall low enough for light to pass over: a railing or a parapet. */
+export function isLowWall(w: Pick<Wall, "kind">): boolean {
+  return w.kind === "railing" || w.kind === "parapet";
+}
+
 const blockingWallsMemo = new WeakMap<readonly Wall[], Wall[]>();
 
 /**
@@ -2328,10 +2338,10 @@ const blockingWallsMemo = new WeakMap<readonly Wall[], Wall[]>();
  * runs on every state change the card takes.
  */
 export function wallsThatBlock(walls: readonly Wall[]): Wall[] {
-  if (!walls.some(isRailing)) return walls as Wall[];
+  if (!walls.some(isLowWall)) return walls as Wall[];
   let hit = blockingWallsMemo.get(walls);
   if (!hit) {
-    hit = walls.filter((w) => !isRailing(w));
+    hit = walls.filter((w) => !isLowWall(w));
     blockingWallsMemo.set(walls, hit);
   }
   return hit;
