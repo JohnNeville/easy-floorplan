@@ -185,9 +185,28 @@ export function openingSolids(
     const shutter = style.shutter;
     const a = clamp(shutter.amount);
     const b = shutter.second ? clamp(shutter.second.amount) : a;
-    const paint = tone(a, shutter.active, shutter.accent ?? style.accent);
-    const paint2 = shutter.second ? tone(b, shutter.second.active, shutter.accent ?? style.accent) : paint;
-    if (shutter.style === "swing") {
+    const fixed = shutter.color ? cssColor(shutter.color) : undefined;
+    const paint = fixed ?? tone(a, shutter.active, shutter.accent ?? style.accent);
+    const paint2 = fixed ?? (shutter.second ? tone(b, shutter.second.active, shutter.accent ?? style.accent) : paint);
+    if (shutter.style === "cellular" || shutter.style === "venetian") {
+      // Lowered from the head rail and stacked back up into it. The covered
+      // part is cut into rows: cells that alternate in and out a little for a
+      // honeycomb, slats with a gap between them for a Venetian blind.
+      const bottom = z0 + (z1 - z0) * a;
+      const covered = z1 - bottom;
+      if (covered > 0.5) {
+        const cellular = shutter.style === "cellular";
+        const row = cellular ? 4 : 3;
+        const rows = Math.max(1, Math.min(cellular ? 24 : 32, Math.round(covered / row)));
+        const h = covered / rows;
+        for (let i = 0; i < rows; i++) {
+          const top = z1 - h * i;
+          const low = cellular ? top - h : top - h * 0.62;
+          const depth = cellular ? (i % 2 ? 1.2 : 2.6) : 2;
+          pane(-half, depth, half, depth, paint, low, top, false, false);
+        }
+      }
+    } else if (shutter.style === "swing") {
       const side = shutter.flip ? -1 : 1;
       swing(-half, half, half, a, b, paint, paint2, side, false, side * ((WALL_THICKNESS + 4) / 2 + 1.5), false);
     } else {

@@ -1448,6 +1448,7 @@ export class FloorplanCard extends LitElement {
           amount: shutterAmount(shutterState, o.shutterInvert),
           active: shutterActive(shutterState, o.shutterInvert),
           style: shutterStyleOf(o),
+          color: o.shutterColor,
           // The shutter's own accent, falling back to the
           // opening's and then to the skin's.
           accent: o.shutterActiveColor ?? o.activeColor ?? SKIN_ACCENT,
