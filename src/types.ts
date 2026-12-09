@@ -1070,6 +1070,14 @@ export interface FloorItem {
   /** Radius of the cast pool in canvas units. Default {@link DEFAULT_GLOW_RADIUS}. */
   glowRadius?: number;
   /**
+   * How strong the pool is, as a multiple of the usual strength (default 1,
+   * 0.1–3). The usual pool already tops out below full opacity, so a bright
+   * bulb — a 60 W equivalent, a 600 lm gimbal — takes more than 1 to read as
+   * brighter than a night-light; the pool still never goes past fully opaque,
+   * and still follows the light's own brightness.
+   */
+  glowIntensity?: number;
+  /**
    * Color for a light that cannot report one — a brightness-only or on/off
    * bulb. A color-capable light always paints its own `rgb_color` instead.
    * Defaults to {@link DEFAULT_GLOW_COLOR}, a warm white.

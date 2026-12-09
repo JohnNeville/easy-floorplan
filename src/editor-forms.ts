@@ -1746,6 +1746,12 @@ export function itemEffectsForm(
           selector: { number: { min: 20, max: 600, step: 10, mode: "slider" } },
         },
         {
+          name: "glowIntensity",
+          label: "Light intensity",
+          helper: "1 is the usual strength; raise it for a bright bulb, lower it for a night-light",
+          selector: { number: { min: 0.2, max: 3, step: 0.1, mode: "slider" } },
+        },
+        {
           name: "glowColor",
           label: "Light color",
           helper: "Only for bulbs that can't report a color; others use their own",
@@ -1828,6 +1834,7 @@ export function itemEffectsForm(
       rippleWidth: it.rippleWidth ?? DEFAULT_RIPPLE_WIDTH,
       glow: it.glow ?? false,
       glowRadius: it.glowRadius ?? DEFAULT_GLOW_RADIUS,
+      glowIntensity: it.glowIntensity ?? 1,
       glowColor: it.glowColor ?? "",
       strip,
       stripLength: it.stripLength ?? DEFAULT_STRIP_LENGTH,
@@ -1849,6 +1856,9 @@ export function itemEffectsForm(
       }
       // "Auto" is no key at all: the side a drag may still choose.
       if (out.stripSide === "auto") out = { ...out, stripSide: undefined };
+      // The usual strength is no key at all.
+      if ("glowIntensity" in out && (out.glowIntensity === 1 || out.glowIntensity === undefined || out.glowIntensity === null))
+        out = { ...out, glowIntensity: undefined };
       // Opened all the way round, a spot is the ordinary pool again: no keys.
       if ("glowWidth" in out && !(cssNumber(out.glowWidth, 360) < 360))
         out = { ...out, glowWidth: undefined, glowDirection: undefined };

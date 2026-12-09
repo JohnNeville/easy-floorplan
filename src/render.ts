@@ -605,8 +605,14 @@ export interface GlowPaint {
  * size, so nothing changes for a lamp at 100% or for a bulb that reports no
  * brightness at all.
  */
+/** `glowIntensity`, clamped to its range; 1 when unset or unusable. */
+export function glowIntensityOf(item: Pick<FloorItem, "glowIntensity">): number {
+  const v = item.glowIntensity;
+  return typeof v === "number" && Number.isFinite(v) ? Math.max(0.1, Math.min(3, v)) : 1;
+}
+
 export function glowPaint(
-  item: Pick<FloorItem, "glowColor" | "glowRadius">,
+  item: Pick<FloorItem, "glowColor" | "glowRadius" | "glowIntensity">,
   light: HassEntity | undefined,
 ): GlowPaint | undefined {
   if (!light || light.state !== "on") return undefined;
@@ -616,10 +622,10 @@ export function glowPaint(
   const raw = attrs.brightness;
   const bright =
     typeof raw === "number" && Number.isFinite(raw) ? Math.max(0, Math.min(255, raw)) : undefined;
-  const opacity =
-    bright === undefined
+  const opacity = Math.min(1, glowIntensityOf(item) *
+    (bright === undefined
       ? GLOW_MAX_OPACITY
-      : GLOW_MIN_OPACITY + (GLOW_MAX_OPACITY - GLOW_MIN_OPACITY) * (bright / 255);
+      : GLOW_MIN_OPACITY + (GLOW_MAX_OPACITY - GLOW_MIN_OPACITY) * (bright / 255)));
   // Same shape as the opacity band above, and a floor for the same reason: a
   // lamp dimmed to 10% should read as dim, not as switched off.
   const radius =
