@@ -1,0 +1,108 @@
+{
+  "id": "wallFireplace",
+  "name": "wall-mounted fireplace",
+  "category": "living",
+  "keywords": [
+    "electric fireplace",
+    "wall mount",
+    "media wall",
+    "chimney breast",
+    "flames",
+    "insert"
+  ],
+  "size": {
+    "w": 66,
+    "h": 12
+  },
+  "glow": {
+    "color": "#ff8a3d",
+    "radius": 170,
+    "angle": 150
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 6,
+      "role": "body"
+    },
+    {
+      "rect": [
+        8,
+        22,
+        84,
+        60
+      ],
+      "rx": 4,
+      "role": "thin"
+    },
+    {
+      "repeat": 6,
+      "step": [
+        11,
+        0
+      ],
+      "part": {
+        "line": [
+          17,
+          72,
+          20,
+          42
+        ],
+        "role": "detail"
+      }
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 66,
+      "depth": 12,
+      "height": 56
+    },
+    "parts": [
+      {
+        "box": [
+          66,
+          10,
+          56
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          54,
+          2,
+          36
+        ],
+        "position": [
+          6,
+          10,
+          12
+        ],
+        "material": "glass"
+      },
+      {
+        "box": [
+          40,
+          4,
+          6
+        ],
+        "position": [
+          13,
+          6,
+          10
+        ]
+      }
+    ]
+  }
+}
