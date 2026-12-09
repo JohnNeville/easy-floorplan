@@ -49,6 +49,19 @@ describe("furnitureGlowSource", () => {
     expect(furnitureGlowSource(tv(), st("on"))!.item.glowWidth).toBeUndefined();
   });
 
+  it("starts the light in front of the piece when asked, along the beam", () => {
+    const flat = furnitureGlowSource(tv({ angle: 0 }), st("on"))!.item;
+    expect(flat).toMatchObject({ x: 300, y: 120 });
+    const out = furnitureGlowSource(tv({ angle: 0, glowOffset: 20 }), st("on"))!.item;
+    expect(out.x).toBeCloseTo(300);
+    expect(out.y).toBeCloseTo(100);
+    const turned = furnitureGlowSource(tv({ angle: 90, glowOffset: 20 }), st("on"))!.item;
+    expect(turned.x).toBeCloseTo(320);
+    expect(turned.y).toBeCloseTo(120);
+    const back = furnitureGlowSource(tv({ angle: 0, glowDirection: 180, glowOffset: 20 }), st("on"))!.item;
+    expect(back.y).toBeCloseTo(140);
+  });
+
   it("keys the stand-in state by piece, so two pieces never share one", () => {
     expect(furnitureGlowSource(tv({ id: "a" }), st("on"))!.key).not.toBe(furnitureGlowSource(tv({ id: "b" }), st("on"))!.key);
   });

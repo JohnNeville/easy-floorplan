@@ -2524,7 +2524,7 @@ describe("every field lands in exactly one panel group", () => {
   const FURNITURE_GROUPS = [
     ["type", "hand", "w", "h", "height3d", "elevationFrom", "angle"],
     ["entity", "invert"],
-    ["glow", "glowRadius", "glowColor", "glowWidth", "glowDirection"],
+    ["glow", "glowRadius", "glowColor", "glowOffset", "glowWidth", "glowDirection"],
     ["goToFloor", "tap_action", "hold_action", "double_tap_action", "showIcon"],
   ];
   const TRACKER_GROUPS = [["w", "h", "x", "y", "angle"], ["dotSize"]];
