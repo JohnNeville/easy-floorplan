@@ -133,10 +133,10 @@ it("keeps the indoor palm inside 40×40 with a 120 cm crown", () => {
   expect(new Set(leaves.map(p => Math.round(p.z0 / 10))).size).toBeGreaterThanOrEqual(3);
 });
 
-it("ships the complete 42-model catalog, with awnings and curtains retaining the fallback", () => {
+it("ships the complete 43-model catalog, with awnings and curtains retaining the fallback", () => {
   expect(Object.keys(BUILTIN_SYMBOLS).filter(id => BUILTIN_SYMBOLS[id].model3d).sort()).toEqual([
     "airHandler", "bathtub", "bed", "bookcase", "bunkBed", "chair", "cornerShelf", "crib",
-    "cornerShowerCurved", "desk", "dishwasher", "dresser", "dryer", "filingCabinet", "fishTank", "fridge",
+    "cornerShowerCurved", "desk", "dishwasher", "dresser", "dryer", "filingCabinet", "fireplace", "fishTank", "fridge",
     "hotTub", "indoorPalm", "ladderShelf", "microwave", "nightstand", "piano", "plant", "quarterTub", "roundTable",
     "rug", "sectional", "sink", "sofa", "stairs", "stove", "table", "tallDresser", "toilet", "toybox", "trashCan",
     "tv", "vanity", "wallTv", "wardrobe", "washer", "waterHeater",

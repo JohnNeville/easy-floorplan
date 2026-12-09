@@ -1320,7 +1320,8 @@ export type FurnitureType =
   | "trashCan"
   | "microwave"
   | "filingCabinet"
-  | "wallTv";
+  | "wallTv"
+  | "fireplace";
 
 /**
  * Which end of an L-shaped sectional the chaise sits on, facing the sofa from
