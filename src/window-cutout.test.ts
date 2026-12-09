@@ -20,4 +20,8 @@ describe("window cut-out height", () => {
     expect(headerBottom([win({ openingHeight: 50 })])).toBeCloseTo(80); // sill 30 + 50
     expect(headerBottom([win({ openingHeight: 30 })])).toBeCloseTo(60);
   });
+
+  it("follows a door's own height from the floor", () => {
+    expect(headerBottom([win({ type: "door", sill: undefined, openingHeight: 70 })])).toBeCloseTo(70);
+  });
 });
