@@ -1,0 +1,145 @@
+{
+  "id": "grill",
+  "name": "grill",
+  "category": "outdoor",
+  "keywords": [
+    "bbq",
+    "barbecue",
+    "outdoor kitchen"
+  ],
+  "size": {
+    "w": 94,
+    "h": 60
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 6,
+      "role": "body"
+    },
+    {
+      "rect": [
+        8,
+        10,
+        84,
+        60
+      ],
+      "rx": 4,
+      "role": "body"
+    },
+    {
+      "line": [
+        8,
+        30,
+        92,
+        30
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        8,
+        50,
+        92,
+        50
+      ],
+      "role": "line"
+    },
+    {
+      "circle": [
+        20,
+        84,
+        4
+      ],
+      "role": "solid"
+    },
+    {
+      "circle": [
+        40,
+        84,
+        4
+      ],
+      "role": "solid"
+    },
+    {
+      "circle": [
+        60,
+        84,
+        4
+      ],
+      "role": "solid"
+    },
+    {
+      "circle": [
+        80,
+        84,
+        4
+      ],
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 94,
+      "depth": 60,
+      "height": 120
+    },
+    "parts": [
+      {
+        "box": [
+          90,
+          55,
+          75
+        ],
+        "position": [
+          2,
+          3,
+          0
+        ]
+      },
+      {
+        "box": [
+          94,
+          58,
+          30
+        ],
+        "position": [
+          0,
+          1,
+          75
+        ]
+      },
+      {
+        "box": [
+          94,
+          8,
+          14
+        ],
+        "position": [
+          0,
+          52,
+          105
+        ]
+      },
+      {
+        "box": [
+          20,
+          8,
+          8
+        ],
+        "position": [
+          70,
+          52,
+          70
+        ]
+      }
+    ]
+  }
+}

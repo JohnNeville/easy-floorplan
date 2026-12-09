@@ -1,0 +1,98 @@
+{
+  "id": "toolShed",
+  "name": "tool shed",
+  "category": "outdoor",
+  "keywords": [
+    "outdoor storage",
+    "utility cabinet",
+    "shed"
+  ],
+  "size": {
+    "w": 133,
+    "h": 75
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "line": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        100,
+        0,
+        0,
+        100
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        50,
+        0,
+        50,
+        100
+      ],
+      "role": "line"
+    },
+    {
+      "rect": [
+        44,
+        45,
+        12,
+        10
+      ],
+      "rx": 2,
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 133,
+      "depth": 75,
+      "height": 191
+    },
+    "parts": [
+      {
+        "box": [
+          133,
+          75,
+          185
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          133,
+          75,
+          6
+        ],
+        "position": [
+          0,
+          0,
+          185
+        ]
+      }
+    ]
+  }
+}

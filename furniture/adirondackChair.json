@@ -1,0 +1,176 @@
+{
+  "id": "adirondackChair",
+  "name": "adirondack chair",
+  "category": "outdoor",
+  "keywords": [
+    "lawn chair",
+    "outdoor chair",
+    "deck chair"
+  ],
+  "size": {
+    "w": 73,
+    "h": 85
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 6,
+      "role": "body"
+    },
+    {
+      "rect": [
+        10,
+        0,
+        80,
+        22
+      ],
+      "rx": 5,
+      "role": "body"
+    },
+    {
+      "line": [
+        28,
+        0,
+        28,
+        22
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        50,
+        0,
+        50,
+        22
+      ],
+      "role": "line"
+    },
+    {
+      "line": [
+        72,
+        0,
+        72,
+        22
+      ],
+      "role": "line"
+    },
+    {
+      "rect": [
+        10,
+        40,
+        80,
+        50
+      ],
+      "rx": 5,
+      "role": "body"
+    },
+    {
+      "rect": [
+        -2,
+        36,
+        12,
+        50
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "rect": [
+        90,
+        36,
+        12,
+        50
+      ],
+      "rx": 3,
+      "role": "body"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 73,
+      "depth": 85,
+      "height": 95
+    },
+    "parts": [
+      {
+        "box": [
+          73,
+          10,
+          90
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          73,
+          50,
+          6
+        ],
+        "position": [
+          0,
+          32,
+          32
+        ]
+      },
+      {
+        "box": [
+          8,
+          50,
+          22
+        ],
+        "position": [
+          0,
+          32,
+          55
+        ]
+      },
+      {
+        "box": [
+          8,
+          50,
+          22
+        ],
+        "position": [
+          65,
+          32,
+          55
+        ]
+      },
+      {
+        "box": [
+          8,
+          8,
+          30
+        ],
+        "position": [
+          0,
+          70,
+          0
+        ]
+      },
+      {
+        "box": [
+          8,
+          8,
+          30
+        ],
+        "position": [
+          65,
+          70,
+          0
+        ]
+      }
+    ]
+  }
+}

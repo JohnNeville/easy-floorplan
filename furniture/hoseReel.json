@@ -1,0 +1,81 @@
+{
+  "id": "hoseReel",
+  "name": "hose reel",
+  "category": "outdoor",
+  "keywords": [
+    "garden hose",
+    "reel"
+  ],
+  "size": {
+    "w": 40,
+    "h": 24
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 10,
+      "role": "body"
+    },
+    {
+      "circle": [
+        50,
+        50,
+        36
+      ],
+      "role": "body"
+    },
+    {
+      "circle": [
+        50,
+        50,
+        18
+      ],
+      "role": "body"
+    },
+    {
+      "circle": [
+        50,
+        50,
+        5
+      ],
+      "role": "solid"
+    },
+    {
+      "line": [
+        78,
+        50,
+        100,
+        70
+      ],
+      "role": "line"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 40,
+      "depth": 24,
+      "height": 40
+    },
+    "parts": [
+      {
+        "box": [
+          40,
+          24,
+          40
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

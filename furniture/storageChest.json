@@ -1,0 +1,90 @@
+{
+  "id": "storageChest",
+  "name": "storage chest",
+  "category": "outdoor",
+  "keywords": [
+    "deck box",
+    "outdoor storage",
+    "trunk"
+  ],
+  "size": {
+    "w": 120,
+    "h": 50
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 5,
+      "role": "body"
+    },
+    {
+      "rect": [
+        3,
+        6,
+        94,
+        88
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "line": [
+        3,
+        40,
+        97,
+        40
+      ],
+      "role": "line"
+    },
+    {
+      "rect": [
+        44,
+        36,
+        12,
+        8
+      ],
+      "rx": 2,
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 120,
+      "depth": 50,
+      "height": 56
+    },
+    "parts": [
+      {
+        "box": [
+          120,
+          50,
+          52
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          120,
+          50,
+          4
+        ],
+        "position": [
+          0,
+          0,
+          52
+        ]
+      }
+    ]
+  }
+}

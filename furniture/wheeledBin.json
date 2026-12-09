@@ -1,0 +1,116 @@
+{
+  "id": "wheeledBin",
+  "name": "outdoor trash can",
+  "category": "outdoor",
+  "keywords": [
+    "trash can",
+    "garbage",
+    "wheelie bin",
+    "rubbish",
+    "recycling"
+  ],
+  "size": {
+    "w": 60,
+    "h": 70
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 10,
+      "role": "body"
+    },
+    {
+      "rect": [
+        6,
+        6,
+        88,
+        34
+      ],
+      "rx": 6,
+      "role": "body"
+    },
+    {
+      "line": [
+        6,
+        48,
+        94,
+        48
+      ],
+      "role": "line"
+    },
+    {
+      "rect": [
+        20,
+        78,
+        60,
+        10
+      ],
+      "rx": 3,
+      "role": "body"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 60,
+      "depth": 70,
+      "height": 106
+    },
+    "parts": [
+      {
+        "box": [
+          56,
+          64,
+          95
+        ],
+        "position": [
+          2,
+          2,
+          8
+        ]
+      },
+      {
+        "box": [
+          60,
+          70,
+          10
+        ],
+        "position": [
+          0,
+          0,
+          95
+        ]
+      },
+      {
+        "box": [
+          8,
+          8,
+          8
+        ],
+        "position": [
+          6,
+          60,
+          0
+        ]
+      },
+      {
+        "box": [
+          8,
+          8,
+          8
+        ],
+        "position": [
+          46,
+          60,
+          0
+        ]
+      }
+    ]
+  }
+}

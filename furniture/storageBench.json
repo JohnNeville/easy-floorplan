@@ -1,0 +1,96 @@
+{
+  "id": "storageBench",
+  "name": "storage bench",
+  "category": "outdoor",
+  "keywords": [
+    "deck box",
+    "bench",
+    "outdoor storage"
+  ],
+  "size": {
+    "w": 130,
+    "h": 45
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 4,
+      "role": "body"
+    },
+    {
+      "rect": [
+        4,
+        8,
+        92,
+        84
+      ],
+      "rx": 3,
+      "role": "body"
+    },
+    {
+      "line": [
+        50,
+        8,
+        50,
+        92
+      ],
+      "role": "line"
+    },
+    {
+      "circle": [
+        25,
+        50,
+        3
+      ],
+      "role": "solid"
+    },
+    {
+      "circle": [
+        75,
+        50,
+        3
+      ],
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 130,
+      "depth": 45,
+      "height": 50
+    },
+    "parts": [
+      {
+        "box": [
+          130,
+          45,
+          46
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          130,
+          45,
+          4
+        ],
+        "position": [
+          0,
+          0,
+          46
+        ]
+      }
+    ]
+  }
+}
