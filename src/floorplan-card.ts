@@ -105,6 +105,8 @@ import {
   renderFurniture,
   shownPieces,
   furnitureColor,
+  furnitureSides,
+  renderFurnitureSides,
   furnitureAccessibleName,
   furnitureActionForGesture,
   furnitureFloorTarget,
@@ -1714,6 +1716,16 @@ export class FloorplanCard extends LitElement {
       const cached = modelSolids.get(f);
       if (cached) {
         solids.push(...cached);
+        // Lit halves of a two-sensor piece: a thin slab at mattress height, since
+        // a detailed model has no flat top for the 2D overlay to sit on.
+        const model = c.furniture3d === true ? catalog[f.type]?.model3d : undefined;
+        if (f.secondaryEntity && model) {
+          const b = furnitureModelBounds(f, model, catalog[f.type]?.elevation);
+          const topZ = Math.min(b.bottom + b.height * 0.55, sectionHeight);
+          for (const s of furnitureSides(f, (e) => renderHass?.states[e]?.state)) {
+            solids.push(furnitureSolid(s, map, topZ, s.color, undefined, Math.max(0, topZ - 1.5)));
+          }
+        }
         continue;
       }
       // A piece that hangs rather than stands — an awning under the eaves
@@ -2823,14 +2835,17 @@ export class FloorplanCard extends LitElement {
       ? p[0]!
       : { ...visibleFurniture[i]!, x: p[0]!.x, y: p[0]!.y }));
     // With its icon hidden (#362), each half of a centre curtain takes the tap.
-    const drawFurniture = (f: Furniture): SVGTemplateResult => this._furnitureHit(f, renderFurniture(
+    // A piece with a second sensor (a bed with a side each) never recolors as
+    // one: each lit half is drawn over it instead.
+    const sideState = (e: string): string | undefined => renderHass?.states[e]?.state;
+    const drawFurniture = (f: Furniture): SVGTemplateResult => this._furnitureHit(f, svg`${renderFurniture(
       f,
-      furnitureColor(f, f.entity ? renderHass?.states[f.entity]?.state : undefined) ?? (lineArt ? LINE_INK : undefined),
+      (f.secondaryEntity ? undefined : furnitureColor(f, f.entity ? renderHass?.states[f.entity]?.state : undefined)) ?? (lineArt ? LINE_INK : undefined),
       symbolCatalog(c.symbols)
-    ), c, floors, active.id);
+    )}${f.secondaryEntity ? renderFurnitureSides(f, furnitureSides(f, sideState)) : nothing}`, c, floors, active.id);
     // The block's colour: what the glyph is drawn in, through the same allowlist.
     const furnitureTone = (f: Furniture): string =>
-      furnitureColor(f, f.entity ? renderHass?.states[f.entity]?.state : undefined) ??
+      (f.secondaryEntity ? undefined : furnitureColor(f, f.entity ? renderHass?.states[f.entity]?.state : undefined)) ??
       cssColor(f.color) ??
       FURNITURE_COLOR;
     // Overlay sizing mode. --fp-plan-w is the canvas width *as displayed*, so a
