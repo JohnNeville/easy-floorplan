@@ -1396,6 +1396,8 @@ export type FurnitureType =
   | "officeChair"
   | "printer"
   | "wireShelving"
+  | "car"
+  | "bicycle"
   | "trashCan"
   | "microwave"
   | "filingCabinet"
