@@ -1407,6 +1407,7 @@ export type FurnitureType =
   | "hammock"
   | "wheeledBin"
   | "toolShed"
+  | "securityCamera"
   | "trashCan"
   | "microwave"
   | "filingCabinet"

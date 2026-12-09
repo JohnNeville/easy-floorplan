@@ -1,0 +1,97 @@
+{
+  "id": "securityCamera",
+  "name": "security camera",
+  "category": "outdoor",
+  "keywords": [
+    "cctv",
+    "surveillance",
+    "camera",
+    "dome"
+  ],
+  "size": {
+    "w": 20,
+    "h": 28
+  },
+  "parts": [
+    {
+      "polygon": [
+        [
+          50,
+          60
+        ],
+        [
+          8,
+          100
+        ],
+        [
+          92,
+          100
+        ]
+      ],
+      "role": "solid",
+      "fillOpacity": 0.12,
+      "opacity": 0.35
+    },
+    {
+      "rect": [
+        18,
+        0,
+        64,
+        56
+      ],
+      "rx": 14,
+      "role": "body"
+    },
+    {
+      "circle": [
+        50,
+        36,
+        16
+      ],
+      "role": "body"
+    },
+    {
+      "circle": [
+        50,
+        40,
+        7
+      ],
+      "role": "solid"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 20,
+      "depth": 28,
+      "height": 14
+    },
+    "parts": [
+      {
+        "box": [
+          16,
+          10,
+          10
+        ],
+        "position": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "box": [
+          12,
+          14,
+          12
+        ],
+        "position": [
+          4,
+          10,
+          0
+        ]
+      }
+    ]
+  }
+}
