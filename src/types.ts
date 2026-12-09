@@ -289,8 +289,16 @@ export interface Opening {
    * an awning has no hinge jamb to pick and no second leaf to hang. {@link flipV}
    * stays meaningful — it is which side of the wall the sash swings out to, so
    * it is also how you draw a bottom-hinged hopper opening inward.
+   *
+   * `bifold` is a folding door: each leaf is two panels hinged to each other
+   * in the middle. The outer panel is hinged at the jamb and the inner one's
+   * free end slides toward it, so the middle hinge pushes out into the room by
+   * at most half the leaf's width — half the depth a swinging leaf of the same
+   * width sweeps. {@link sash} `single` is one fold across the whole opening,
+   * `double` (a closet's pair) is a fold from each jamb meeting in the middle,
+   * each on its own sensor when {@link secondaryEntity} is set.
    */
-  motion?: "swing" | "slide" | "roll" | "fixed" | "awning";
+  motion?: "swing" | "slide" | "roll" | "fixed" | "awning" | "bifold";
   /**
    * How much of the opening the operable sash actually covers, as a fraction
    * of `length` (0..1]. Default 1 — the sash fills the opening, which is what

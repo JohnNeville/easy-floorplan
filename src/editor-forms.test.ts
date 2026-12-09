@@ -270,14 +270,14 @@ describe("openingForm", () => {
     const labels = (
       motionField.selector as { select: { options: { label: string; value: string }[] } }
     ).select.options.map((o) => o.label);
-    expect(labels).toEqual(["Swing", "Slide", "Roll up (garage)"]);
+    expect(labels).toEqual(["Swing", "Slide", "Roll up (garage)", "Bifold (folding)"]);
   });
 
   it("roll-up opening hides swing and slide fields (issue #45)", () => {
     const motionField = openingForm(door).fields.find((x) => x.name === "motion")!;
     const opts = (motionField.selector as { select: { options: { value: string }[] } }).select
       .options.map((o) => o.value);
-    expect(opts).toEqual(["swing", "slide", "roll"]);
+    expect(opts).toEqual(["swing", "slide", "roll", "bifold"]);
     const roll = openingForm({ ...door, motion: "roll" } as Opening).fields.map((x) => x.name);
     expect(roll).not.toContain("hinge");
     expect(roll).not.toContain("opens");
