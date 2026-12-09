@@ -1,0 +1,73 @@
+{
+  "id": "wallTv",
+  "name": "wall-mounted TV",
+  "category": "living",
+  "keywords": [
+    "television",
+    "flat screen",
+    "wall mount",
+    "40 inch",
+    "tv on wall"
+  ],
+  "size": {
+    "w": 88,
+    "h": 6
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "rx": 8,
+      "role": "body"
+    },
+    {
+      "rect": [
+        3,
+        22,
+        94,
+        56
+      ],
+      "rx": 6,
+      "role": "thin"
+    }
+  ],
+  "model3d": {
+    "version": 1,
+    "units": "cm",
+    "size": {
+      "width": 88,
+      "depth": 6,
+      "height": 52
+    },
+    "parts": [
+      {
+        "box": [
+          88,
+          3,
+          52
+        ],
+        "position": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "box": [
+          30,
+          3,
+          20
+        ],
+        "position": [
+          29,
+          0,
+          16
+        ]
+      }
+    ]
+  }
+}
