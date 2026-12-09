@@ -658,7 +658,18 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
         name: "shutterStyle",
         label: "Shutter type",
         helper: "Hinged panels fold back against the wall; roll-up slats disappear upward",
-        selector: dropdown(opt("swing", "Hinged (louvered panels)"), opt("roll", "Roll-up (slats)")),
+        selector: dropdown(
+          opt("swing", "Hinged (louvered panels)"), opt("roll", "Roll-up (slats)"),
+          opt("cellular", "Cellular shade"), opt("venetian", "Venetian blind")),
+      });
+    // What the covering is made of: cream, white, wood. Its state colours are
+    // the wall's and the accent's, which suit a shutter and not a shade.
+    if (!skylight)
+      fields.push({
+        name: "shutterColor",
+        label: "Shade color",
+        helper: "Fixed colour for the shade or blind, open or shut. Empty uses the state colours",
+        selector: { text: {} },
       });
     // Which face of the wall hinged panels hang on. Only asked for hinged
     // shutters: the roll curtain is drawn symmetrically about the wall line,
@@ -865,6 +876,7 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
       shutterEntity: o.shutterEntity ?? "",
       shutterSecondaryEntity: o.shutterSecondaryEntity ?? "",
       shutterStyle: shutterStyleOf(o),
+      shutterColor: o.shutterColor ?? "",
       shutterSide: o.shutterFlipV ? "near" : "far",
       shutterInvert: o.shutterInvert ?? false,
       showShutterIcon: o.showShutterIcon ?? shutterMarkDefault(o),
@@ -991,6 +1003,8 @@ export function openingForm(o: Opening, featuresOf: (entityId: string) => number
           // Two sashes already split the opening between them, so there is no
           // leftover pane for `sashSpan` to describe (issue #218).
           if (v === "double") out.sashSpan = undefined;
+        } else if (k === "shutterColor") {
+          out.shutterColor = typeof v === "string" && v.trim() ? v.trim() : undefined;
         } else if (k === "shutterStyle") {
           out.shutterStyle = v;
           // Only a hinged pair has a second panel — a roll curtain is one

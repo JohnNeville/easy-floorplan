@@ -3627,8 +3627,11 @@ export function openingSash(o: Opening): "single" | "double" {
  * defaults to `swing`, while a `cover` carries a position and defaults to the
  * roller curtain (tapparella).
  */
-export function shutterStyleOf(o: Pick<Opening, "shutterEntity" | "shutterStyle">): "roll" | "swing" {
-  if (o.shutterStyle === "roll" || o.shutterStyle === "swing") return o.shutterStyle;
+export type ShutterStyle = "roll" | "swing" | "cellular" | "venetian";
+
+export function shutterStyleOf(o: Pick<Opening, "shutterEntity" | "shutterStyle">): ShutterStyle {
+  if (o.shutterStyle === "roll" || o.shutterStyle === "swing" || o.shutterStyle === "cellular" || o.shutterStyle === "venetian")
+    return o.shutterStyle;
   return o.shutterEntity?.split(".")[0] === "binary_sensor" ? "swing" : "roll";
 }
 
@@ -4203,6 +4206,48 @@ export function resolveOpeningTilt(
  * by roll-up openings and the window shutter layer (issue #74). Centered on
  * the track line; callers draw their own jambs/track.
  */
+/**
+ * A cellular (honeycomb) shade seen edge-on, as a window covering is on a plan:
+ * a band along the wall line that gathers toward the head rail as it opens, with
+ * a row of cells in it so it reads as a shade and not as a wall.
+ */
+function cellularShade(length: number, tone: string, amt: number): SVGTemplateResult {
+  const half = length / 2;
+  const bandT = 6;
+  const cells = Math.max(4, Math.round(length / 5));
+  const step = length / cells;
+  const dots: SVGTemplateResult[] = [];
+  for (let i = 0; i < cells; i++) {
+    dots.push(svg`<circle cx=${-half + step * (i + 0.5)} cy="0" r=${Math.min(1.7, step * 0.34)}
+                          fill="none" stroke=${SKIN_PAPER} stroke-width="0.7" />`);
+  }
+  return svg`<g class="fp-cellular-shade" style="transform:scaleY(${1 - amt});">
+      <rect x=${-half} y=${-bandT / 2} width=${length} height=${bandT} rx="1.5" style="fill:${tone};" />
+      ${dots}
+    </g>`;
+}
+
+/**
+ * Horizontal (Venetian) blinds edge-on: a thinner band of tilted slats. Open,
+ * they stack up into the head rail like a cellular shade does.
+ */
+function venetianBlind(length: number, tone: string, amt: number): SVGTemplateResult {
+  const half = length / 2;
+  const bandT = 4;
+  const slats = Math.max(6, Math.round(length / 4));
+  const step = length / slats;
+  const ticks: SVGTemplateResult[] = [];
+  for (let i = 0; i < slats; i++) {
+    const x = -half + step * i;
+    ticks.push(svg`<line x1=${x} y1=${bandT / 2} x2=${x + step * 0.8} y2=${-bandT / 2}
+                         stroke=${SKIN_PAPER} stroke-width="0.7" />`);
+  }
+  return svg`<g class="fp-venetian-blind" style="transform:scaleY(${1 - amt});">
+      <rect x=${-half} y=${-bandT / 2} width=${length} height=${bandT} style="fill:${tone};" />
+      ${ticks}
+    </g>`;
+}
+
 function rollCurtain(length: number, tone: string, amt: number): SVGTemplateResult {
   const half = length / 2;
   const bandT = 5;
@@ -4669,8 +4714,10 @@ export interface OpeningStyle {
   shutter?: {
     amount: number;
     active?: boolean;
-    style?: "roll" | "swing";
+    style?: ShutterStyle;
     accent?: string;
+    /** Fixed colour for the covering, whatever its state (`shutterColor`). */
+    color?: string;
     flip?: boolean;
     /**
      * The hinged shutter's **other** panel, when it has a contact of its own
@@ -5146,12 +5193,13 @@ export function renderOpening(o: Opening, style: OpeningStyle): SVGTemplateResul
     // "shut" when it is down, not merely when its contact is quiet.
     const shutterLeaf = (isActive: boolean | undefined, a: number) =>
       cssColorOr(isActive ? (style.shutter!.accent ?? accent) : a === 0 ? shut : color, SKIN_ACCENT);
-    const shutterTone = shutterLeaf(style.shutter.active, shutterAmt);
+    const fixedShade = style.shutter.color ? cssColor(style.shutter.color) : undefined;
+    const shutterTone = fixedShade ?? shutterLeaf(style.shutter.active, shutterAmt);
     // The hinged pair's other panel, on its own contact when it has one
     // (issue #159); without one it folds with the first, as before.
     const second = style.shutter.second;
     const shutterAmt2 = second ? Math.max(0, Math.min(1, second.amount)) : shutterAmt;
-    const shutterTone2 = second ? shutterLeaf(second.active, shutterAmt2) : shutterTone;
+    const shutterTone2 = fixedShade ?? (second ? shutterLeaf(second.active, shutterAmt2) : shutterTone);
     body = svg`${body}${
       // A roof light's blind is neither of the wall shapes: it is neither a
       // band on the wall line nor a pair of panels beside the jambs, but a
@@ -5161,6 +5209,10 @@ export function renderOpening(o: Opening, style: OpeningStyle): SVGTemplateResul
       // folds back against a roof.
       openingIsSkylight(o)
         ? skylightBlind(o.length, skylightWidth(o), shutterTone, shutterAmt)
+        : style.shutter.style === "cellular"
+        ? cellularShade(o.length, shutterTone, shutterAmt)
+        : style.shutter.style === "venetian"
+        ? venetianBlind(o.length, shutterTone, shutterAmt)
         : style.shutter.style === "swing"
         ? swingShutter(
             o.length,

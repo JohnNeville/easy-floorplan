@@ -524,13 +524,22 @@ export interface Opening {
    * - `roll` — a slatted curtain that rolls up out of the floor plane.
    * - `swing` — louvered panels hinged at the jambs, **outside** the wall,
    *   swinging outward (the shutters you fold back against the façade).
+   * - `cellular` — a honeycomb shade, the common US window covering: it lowers
+   *   from the head rail and stacks back up into it. Drawn pleated.
+   * - `venetian` — horizontal slatted blinds, lowered the same way.
    *
    * Defaults from the bound entity: a `binary_sensor` can only say
    * open/closed, which is what a hinged shutter reports, so it defaults to
    * `swing`; a position-carrying `cover` defaults to `roll`. Set explicitly
    * to override. See {@link shutterStyleOf}.
    */
-  shutterStyle?: "roll" | "swing";
+  shutterStyle?: "roll" | "swing" | "cellular" | "venetian";
+  /**
+   * The colour a shutter, shade or blind is drawn in, whatever its state — a
+   * cellular shade is cream, not the wall colour a closed shutter would wear.
+   * Unset keeps the state colours (the wall colour, or the accent while open).
+   */
+  shutterColor?: string;
   /**
    * Flip the open/closed interpretation of {@link shutterEntity}, exactly as
    * {@link invert} does for `entity`. Not the same switch: a reed contact on a
