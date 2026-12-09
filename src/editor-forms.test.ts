@@ -2524,6 +2524,7 @@ describe("every field lands in exactly one panel group", () => {
   const FURNITURE_GROUPS = [
     ["type", "hand", "w", "h", "height3d", "elevationFrom", "angle"],
     ["entity", "secondaryEntity", "invert"],
+    ["glow", "glowRadius", "glowColor", "glowWidth", "glowDirection"],
     ["goToFloor", "tap_action", "hold_action", "double_tap_action", "showIcon"],
   ];
   const TRACKER_GROUPS = [["w", "h", "x", "y", "angle"], ["dotSize"]];
@@ -2634,6 +2635,20 @@ describe("every field lands in exactly one panel group", () => {
     expect(names("tv", { secondaryEntity: "binary_sensor.b" })).toContain("secondaryEntity");
   });
 
+  it("offers cast-light fields on symbols with glow defaults, with an entity", () => {
+    const names = (type: string, extra: Record<string, unknown> = {}) =>
+      furnitureForm({ id: "f", type, x: 0, y: 0, w: 40, h: 40, entity: "media_player.tv", ...extra } as Furniture)
+        .fields.map((x) => x.name);
+    expect(names("tv")).toContain("glow");
+    expect(names("tv")).not.toContain("glowRadius");
+    expect(names("tv", { glow: true })).toEqual(expect.arrayContaining(["glowRadius", "glowColor", "glowWidth"]));
+    expect(names("tv", { glow: true })).not.toContain("glowDirection");
+    expect(names("tv", { glow: true, glowWidth: 90 })).toContain("glowDirection");
+    expect(names("sofa")).not.toContain("glow");
+    expect(names("sofa", { glow: true })).toContain("glow");
+    expect(furnitureForm({ id: "f", type: "tv", x: 0, y: 0, w: 40, h: 40 } as Furniture).fields.map((x) => x.name)).not.toContain("glow");
+  });
+
   it("covers every furniture, tracker, area and roof field", () => {
     const f = { id: "f", type: "sofa", x: 0, y: 0, w: 40, h: 40 } as Furniture;
     check(furnitureForm(f).fields, FURNITURE_GROUPS, "furniture");
@@ -2646,6 +2661,11 @@ describe("every field lands in exactly one panel group", () => {
       furnitureForm({ ...f, type: "bed", entity: "binary_sensor.l", secondaryEntity: "binary_sensor.r" } as Furniture).fields,
       FURNITURE_GROUPS,
       "furniture with two sensors"
+    );
+    check(
+      furnitureForm({ ...f, type: "tv", entity: "media_player.a", glow: true, glowWidth: 90 } as Furniture).fields,
+      FURNITURE_GROUPS,
+      "furniture with a glow"
     );
     check(
       furnitureForm({ ...f, tap_action: { action: "toggle" } } as Furniture).fields,

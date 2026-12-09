@@ -16,7 +16,7 @@
  */
 import { nothing, svg, type SVGTemplateResult } from "lit";
 import { normalizeModel, type SymbolModel } from "./symbol-model";
-import { cssIdent } from "./css-safe";
+import { cssColor, cssIdent } from "./css-safe";
 
 /** How a part is painted. Never a color — the renderer supplies that. */
 export type SymbolRole = "body" | "line" | "thin" | "detail" | "hint" | "solid";
@@ -96,6 +96,13 @@ export interface SymbolDef {
    * standing on the floor (issue #196): an awning is a sheet under the eaves.
    */
   elevation?: { from: number; to?: number };
+  /**
+   * What lights up when a piece of this symbol casts light (`glow` on the
+   * piece): its colour, reach and an opening for a beam. Also what tells the
+   * editor to offer the glow fields on it — a TV or a fireplace, not a
+   * wardrobe. Anything set on the piece itself wins.
+   */
+  glow?: { color?: string; radius?: number; width?: number };
 }
 
 export interface SymbolExtend {
@@ -414,7 +421,19 @@ export function normalizeSymbol(
     ...(extendOf(r.extend) ? { extend: extendOf(r.extend) } : {}),
     ...(r.sides === true ? { sides: true } : {}),
     ...(elevationOf(r.elevation, !!model3d) ? { elevation: elevationOf(r.elevation, !!model3d) } : {}),
+    ...(glowDefaultsOf(r.glow) ? { glow: glowDefaultsOf(r.glow) } : {}),
   };
+}
+
+/** A symbol's glow defaults, or nothing when it names none that are usable. */
+function glowDefaultsOf(raw: unknown): { color?: string; radius?: number; width?: number } | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const g = raw as Record<string, unknown>;
+  const color = typeof g.color === "string" ? cssColor(g.color) : undefined;
+  const radius = typeof g.radius === "number" && Number.isFinite(g.radius) && g.radius > 0 ? g.radius : undefined;
+  const width = typeof g.width === "number" && Number.isFinite(g.width) && g.width > 0 ? g.width : undefined;
+  if (!color && !radius && !width) return undefined;
+  return { ...(color ? { color } : {}), ...(radius ? { radius } : {}), ...(width ? { width } : {}) };
 }
 
 /** `extend`, or nothing when it is not a usable one — never half of one. */

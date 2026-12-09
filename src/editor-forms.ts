@@ -2354,6 +2354,39 @@ export function furnitureForm(
             },
           ]
         : []),
+      // Cast light while the entity is active — a TV, a fireplace. Offered on
+      // symbols that carry glow defaults, or where a config already turned it
+      // on, and only with an entity to follow.
+      ...(f.entity && (findSymbol(catalog, f.type)?.glow || f.glow)
+        ? [
+            {
+              name: "glow",
+              label: "Cast light",
+              helper: "Lights the room while the entity is on, playing or open",
+              selector: { boolean: {} },
+            },
+            ...(f.glow
+              ? [
+                  { name: "glowRadius", label: "Light radius", selector: { number: { min: 20, max: 600, step: 10, mode: "slider" } } },
+                  { name: "glowColor", label: "Light color", helper: "Empty uses the symbol's own", selector: { text: {} } },
+                  {
+                    name: "glowWidth",
+                    label: "Beam width",
+                    helper: "Under 360° lights a cone out of the piece, like a spot",
+                    selector: { number: { min: MIN_SPOT_WIDTH, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } },
+                  },
+                  ...((f.glowWidth ?? 360) < 360
+                    ? [{
+                        name: "glowDirection",
+                        label: "Beam direction",
+                        helper: "Degrees clockwise from the piece's front (its top as drawn)",
+                        selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } },
+                      }]
+                    : []),
+                ]
+              : []),
+          ]
+        : []),
       // Some covers report 100 % where the awning is rolled in (issue #410).
       ...(findSymbol(catalog, f.type)?.extend
         ? [

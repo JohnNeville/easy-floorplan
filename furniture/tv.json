@@ -2,6 +2,7 @@
   "id": "tv",
   "name": "tv",
   "category": "living",
+  "glow": { "color": "#9ecbff", "radius": 160 },
   "keywords": ["television", "screen", "media"],
   "size": { "w": 110, "h": 18 },
   "parts": [
