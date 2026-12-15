@@ -608,6 +608,8 @@ each lit half.
 
 `glowAbove: 50` lights a piece's `glow` while a numeric `entity` reads above 50 (a monitor's power plug above standby), instead of on/off.
 
+`angleEntity` turns a piece with a sensor (a PTZ camera's pan): its angle is `angleOffset` (default `angle`) plus the reading times `angleScale` (default 1; negative flips the direction).
+
 `sideAxis: h` splits the piece along its length instead of its width (a crib sensed head and foot); `entity` then drives the half at the front (+y as drawn).
 
 ```yaml

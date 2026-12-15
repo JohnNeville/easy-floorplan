@@ -65,3 +65,18 @@ describe("lux and glowAbove", () => {
     expect(furnitureGlowSources(m, st("12"))!.state.state).toBe("off");
   });
 });
+
+import { withLiveAngle } from "./render";
+describe("withLiveAngle", () => {
+  const st = (v: string) => ({ "sensor.pan": { entity_id: "sensor.pan", state: v, attributes: {} } }) as never;
+  it("turns by the reading", () => {
+    const f = { id: "c", type: "ptzCamera", x: 0, y: 0, w: 1, h: 1, angle: 10, angleEntity: "sensor.pan", angleScale: 180, angleOffset: 0 } as never;
+    expect(withLiveAngle(f, st("0.5")).angle).toBeCloseTo(90);
+    expect(withLiveAngle(f, st("-0.5")).angle).toBeCloseTo(270);
+  });
+  it("keeps the angle without a usable reading", () => {
+    const f = { id: "c", type: "ptzCamera", x: 0, y: 0, w: 1, h: 1, angle: 10, angleEntity: "sensor.pan" } as never;
+    expect(withLiveAngle(f, st("unavailable")).angle).toBe(10);
+    expect(withLiveAngle(f, undefined).angle).toBe(10);
+  });
+});

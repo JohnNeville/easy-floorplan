@@ -107,6 +107,7 @@ import {
   shownPieces,
   furnitureColor,
   furnitureReading,
+  withLiveAngle,
   furnitureSides,
   renderFurnitureSides,
   furnitureGlowSources,
@@ -1739,7 +1740,7 @@ export class FloorplanCard extends LitElement {
     const lift = elevationShift(furnitureHeight, rot);
     const catalog = symbolCatalog(c.symbols);
     const effHass = this.hass && renderHass ? { ...this.hass, states: { ...this.hass.states, ...renderHass.states } } : (this.hass ?? (renderHass as unknown as HomeAssistant));
-    const visibleFurniture = active.furniture.filter(f => isFurnitureVisible(f, effHass));
+    const visibleFurniture = active.furniture.filter(f => isFurnitureVisible(f, effHass)).map((f) => withLiveAngle(f, effHass?.states));
     const modelEntries = visibleFurniture.flatMap(furniture => {
       const model = c.furniture3d === true ? catalog[furniture.type]?.model3d : undefined;
       return model ? [{ furniture, model, color: furnitureTone(furniture), elevation: catalog[furniture.type]?.elevation }] : [];
@@ -2854,7 +2855,7 @@ export class FloorplanCard extends LitElement {
     const projTransform = planProjectionTransform(frame);
     const dimPad = WALL_THICKNESS + (iso ? frame.wallHeight : 0);
     const effHass = this.hass && renderHass ? { ...this.hass, states: { ...this.hass.states, ...renderHass.states } } : (this.hass ?? (renderHass as unknown as HomeAssistant));
-    const visibleFurniture = active.furniture.filter((f) => isFurnitureVisible(f, effHass));
+    const visibleFurniture = active.furniture.filter((f) => isFurnitureVisible(f, effHass)).map((f) => withLiveAngle(f, effHass?.states));
     // One furniture glyph, flat. Drawn on the floor on the flat plan and on
     // top of its block under the isometric view — the same drawing either way.
     // Awnings and curtains at their cover's position (issue #196); every other

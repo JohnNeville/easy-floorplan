@@ -1628,6 +1628,16 @@ export interface Furniture {
    */
   sideAxis?: "h";
   /**
+   * Turn the piece with a sensor: a PTZ camera's pan reading. The drawn angle
+   * is {@link angleOffset} (default {@link angle}) plus the reading times
+   * {@link angleScale}. See `withLiveAngle`.
+   */
+  angleEntity?: string;
+  /** Degrees per unit of {@link angleEntity}'s reading. Default 1; negative flips the direction. */
+  angleScale?: number;
+  /** The angle at a reading of 0. Default the piece's own `angle`. */
+  angleOffset?: number;
+  /**
    * Awning or curtain (issue #410): read the cover's position the other way
    * round, for a cover that reports 100 % where the piece is retracted. Only
    * pieces whose symbol has an `extend` read it. A dropout still draws the

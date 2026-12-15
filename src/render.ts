@@ -241,6 +241,7 @@ export function collectWatchedEntities(c: FloorplanCardConfig): Set<string> {
       // The other half of a two-sensor piece (a bed with a side each): miss it and
       // that half lights only when some *other* watched entity happens to move.
       if (fu.secondaryEntity) ids.add(fu.secondaryEntity);
+      if (fu.angleEntity) ids.add(fu.angleEntity);
       if (fu.visibility) {
         for (const ent of collectConditionEntities(fu.visibility, fu.entity)) ids.add(ent);
       }
@@ -527,6 +528,25 @@ export function furnitureReading(
   if (!f.attribute) return e?.state;
   const v = e?.attributes?.[f.attribute];
   return v === undefined || v === null ? undefined : String(v);
+}
+
+/**
+ * A piece that turns with a sensor — a PTZ camera's pan, a vane's bearing. The
+ * angle is `angleOffset` (default the piece's own `angle`) plus the entity's
+ * numeric reading times `angleScale` (default 1, so degrees; a pan sensor that
+ * runs -1..1 over a half turn takes 180, and a negative scale flips the
+ * direction). A missing or non-numeric reading leaves the piece where it is.
+ */
+export function withLiveAngle(
+  f: Furniture,
+  states: Record<string, HassEntity | undefined> | undefined,
+): Furniture {
+  if (!f.angleEntity) return f;
+  const v = Number(states?.[f.angleEntity]?.state);
+  if (!Number.isFinite(v)) return f;
+  const base = typeof f.angleOffset === "number" ? f.angleOffset : (f.angle ?? 0);
+  const scale = typeof f.angleScale === "number" ? f.angleScale : 1;
+  return { ...f, angle: (((base + v * scale) % 360) + 360) % 360 };
 }
 
 export function furnitureColor(f: Furniture, state: string | undefined): string | undefined {
